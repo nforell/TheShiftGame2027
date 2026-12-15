@@ -27,24 +27,24 @@
   }
   function planes(c,uid) {
     const f = traits(c), {w,h} = c.head, U = unit(w,h);
-    const ink = mix(c.shade, '#241d26', .62), lit = mix(c.skin,'#ffebc3',.48);
+    const ink = mix(c.shade, '#643e36', .24), lit = mix(c.skin,'#ffebc3',.48);
     const n = hash(c.__key), width = [.79,1.12,.91,1][f.nose];
     const marks = Array.from({length:f.elder ? 32 : 14},(_,i)=>{
       const seed = hash(n + '/' + i), x = ((seed % 33) + 23) * .01 * (i%2 ? 1 : -1);
       return `M${x*w} ${(.25 + (seed>>>8)%24 * .01)*h}l.6 -.3`;
     }).join('');
     return `<g clip-path="url(#rfc${uid})" pointer-events="none">
-      <path fill="${ink}" opacity=".24" d="${U('M.45 -1L1 -1V1H-.45L-.09 .93 .3 .83 .56 .59 .47 .43 .75 .29 .78 -.15Z')}"/>
+      <path fill="${ink}" opacity=".12" d="${U('M.45 -1L1 -1V1H-.45L-.09 .93 .3 .83 .56 .59 .47 .43 .75 .29 .78 -.15Z')}"/>
       <path fill="${lit}" opacity=".28" d="${U('M-.96 -.19L-.71 -.46 -.4 -.51 -.65 -.31 -.74 .15 -.9 .29ZM-.82 .26L-.27 .35 -.48 .46 -.73 .43Z')}"/>
-      <path fill="${ink}" opacity=".21" d="${U('M-.84 .02L-.59 -.11 -.2 -.1 -.07 .03 -.16 .23 -.41 .29 -.69 .19ZM.12 -.09L.41 -.17 .78 -.03 .65 .22 .29 .25 .17 .17Z')}"/>
-      <path fill="${ink}" opacity=".35" d="${U('M-.65 .16Q-.46 .34 -.19 .21Q-.38 .39 -.65 .16M.14 .2Q.42 .32 .68 .15Q.46 .39 .14 .2M-.19 .74L.15 .72 .02 .8Z')}"/>
+      <path fill="${ink}" opacity=".08" d="${U('M-.84 .02L-.59 -.11 -.2 -.1 -.07 .03 -.16 .23 -.41 .29 -.69 .19ZM.12 -.09L.41 -.17 .78 -.03 .65 .22 .29 .25 .17 .17Z')}"/>
+      <path fill="${ink}" opacity=".18" d="${U('M-.65 .16Q-.46 .34 -.19 .21Q-.38 .39 -.65 .16M.14 .2Q.42 .32 .68 .15Q.46 .39 .14 .2M-.19 .74L.15 .72 .02 .8Z')}"/>
       <g transform="scale(${width} 1)">
-        <path fill="${ink}" opacity=".35" d="${U('M.05 -.04L.09 .21 .19 .36 .06 .42 -.03 .43 -.17 .36 -.07 .35 .03 .32Z')}"/>
+        <path fill="${ink}" opacity=".18" d="${U('M.05 -.04L.09 .21 .19 .36 .06 .42 -.03 .43 -.17 .36 -.07 .35 .03 .32Z')}"/>
         <path fill="${lit}" opacity=".41" d="${U('M-.05 .05L-.04 .25 -.11 .32 -.02 .34 -.01 .28Z')}"/>
         <path fill="${ink}" d="${U('M-.16 .38Q-.12 .34 -.065 .39L-.14 .4ZM.05 .39Q.12 .34 .16 .38L.12 .4Z')}"/>
       </g>
-      <path d="${marks}" stroke="${ink}" stroke-width="1.5" opacity="${f.elder ? .5 : .27}"/>
-      ${f.kid ? '' : `<path fill="none" stroke="${ink}" stroke-width="1" opacity="${f.elder ? .65 : .36}" d="${U('M-.22 .37Q-.4 .51 -.37 .64M.23 .38L.37 .55 .36 .68M-.08 -.22L-.04 -.09M.01 -.08L.06 -.2M-.49 -.32Q-.24 -.29 .09 -.33M.11 -.33L.37 -.3M-.63 .19L-.79 .22M.65 .17L.76 .21')}"/>`}
+      <path d="${marks}" stroke="${ink}" stroke-width="1.5" opacity="${f.elder ? .28 : .13}"/>
+      ${f.kid ? '' : `<path fill="none" stroke="${ink}" stroke-width="1" opacity="${f.elder ? .36 : .18}" d="${U('M-.22 .37Q-.4 .51 -.37 .64M.23 .38L.37 .55 .36 .68M-.08 -.22L-.04 -.09M.01 -.08L.06 -.2M-.49 -.32Q-.24 -.29 .09 -.33M.11 -.33L.37 -.3M-.63 .19L-.79 .22M.65 .17L.76 .21')}"/>`}
       ${f.stubble ? `<path fill="${ink}" opacity=".19" d="${U('M-.99 .13L-.72 .36 -.55 .68 -.29 .71 0 .82 .41 .68 .68 .44 .91 .12 1 1H-1Z')}"/>` : ''}
     </g>`;
   }
@@ -238,7 +238,7 @@
   function headSVG(c, uid) {
     const { w, h } = c.head, F = traits(c), face = faceD(w, h, c.head.jaw), H = hair(c, uid), ex = c.extras || [], ws = warmShadow(c.skin, c.shade), hi = mix(c.skin, '#ffedcc', .22); let s = `<g class="r-head">`;
     s += H.defs
-      + `<radialGradient id="rsk${uid}" cx=".36" cy=".3" r=".86"><stop offset="0" stop-color="${hi}"/><stop offset=".42" stop-color="${c.skin}"/><stop offset="1" stop-color="${mix(c.skin, ws, .62)}"/></radialGradient>`
+      + `<radialGradient id="rsk${uid}" cx=".36" cy=".3" r=".86"><stop offset="0" stop-color="${hi}"/><stop offset=".42" stop-color="${c.skin}"/><stop offset="1" stop-color="${mix(c.skin, ws, .42)}"/></radialGradient>`
       + `<radialGradient id="rbl${uid}"><stop offset="0" stop-color="${c.blush}" stop-opacity=".95"/><stop offset=".55" stop-color="${c.blush}" stop-opacity=".5"/><stop offset="1" stop-color="${c.blush}" stop-opacity="0"/></radialGradient>`
       + `<radialGradient id="rsd${uid}"><stop offset="0" stop-color="${ws}" stop-opacity=".95"/><stop offset=".5" stop-color="${ws}" stop-opacity=".5"/><stop offset="1" stop-color="${ws}" stop-opacity="0"/></radialGradient>`
       + `<radialGradient id="rsl${uid}"><stop offset="0" stop-color="#FFF8EC" stop-opacity=".95"/><stop offset=".5" stop-color="#FFF8EC" stop-opacity=".4"/><stop offset="1" stop-color="#FFF8EC" stop-opacity="0"/></radialGradient>`
@@ -376,7 +376,7 @@
   }
   function targets(c, d) {
     const T = {};
-    T.smile = clamp((c.smile || 0) * d.comfort + d.comfort * .02 - d.painF * .75 - d.dys * .45 - d.hypoG * .45 - d.nausea * .4 - d.dizzy * .3 - (d.confused ? .15 : 0) - d.anx * .45 - d.rigors * .3, -.8, 1);
+    T.smile = clamp((c.smile || 0) * d.comfort + d.comfort * .15 - d.painF * .75 - d.dys * .45 - d.hypoG * .45 - d.nausea * .4 - d.dizzy * .3 - (d.confused ? .15 : 0) - d.anx * .45 - d.rigors * .3, -.8, 1);
     T.open = (d.alertEff === 2 ? .22 : 0) + d.painF * .1;
     T.worry = clamp(d.painF * .9 + d.hypoG * .75 + (d.confused ? .55 : 0) + d.dys * .7 + d.dizzy * .6 + d.nausea * .5 + d.anx * .75 + d.rigors * .4 - (d.alertEff === 2 ? .7 : 0));
     T.raise = d.confused ? .25 : 0;
@@ -429,13 +429,13 @@
     const c = I.c, v = I.v, d = derive(v, c), T = targets(c, d), cur = I.cur, k = 1 - Math.exp(-dt * 5);
     const calm = reduced ? 0 : 1;
     const pe = Math.max(0, 1 - (t - I.poke) / 1.6);
-    if (I.hover) { T.smile = Math.min(1, T.smile + .08); T.raise += .35; }
-    if (pe > 0) { if (d.alertEff < 2) { T.raise += pe * .7; if (d.painF > .5) { T.squint += pe * .3; T.worry = clamp(T.worry + pe * .3); } else T.smile = Math.min(1, T.smile + pe * .35); } else T.eye += pe * .18; }
+    if (I.hover) { T.smile = Math.min(1, T.smile + .08 * d.comfort); T.raise += .35; }
+    if (pe > 0) { if (d.alertEff < 2) { T.raise += pe * .7; if (d.painF > .5) { T.squint += pe * .3; T.worry = clamp(T.worry + pe * .3); } else T.smile = Math.min(1, T.smile + pe * .35 * d.comfort); } else T.eye += pe * .18; }
     let yawn = 0;
     if (c.tired && calm) { if (t > I.yawn.next) { I.yawn.start = t; I.yawn.next = t + rand(9, 15); } const yt = t - I.yawn.start; if (yt >= 0 && yt < 2.2) yawn = Math.sin(Math.PI * yt / 2.2); }
     // Small, human moments when they're comfortable: a brief smile, a raised brow, a glance.
     let micro = 0;
-    if (calm && d.comfort > .55 && d.alertEff === 0) { const m = I.micro; if (t > m.next) { m.start = t; m.kind = Math.random() < .55 ? 0 : 1; m.next = t + rand(5, 11); } const mt = t - m.start; if (mt >= 0 && mt < 1.6) micro = Math.sin(Math.PI * mt / 1.6); if (micro) { if (I.micro.kind === 0) T.smile = Math.min(1, T.smile + micro * .3); else { T.raise += micro * .45; } } }
+    if (calm && d.comfort > .55 && d.alertEff === 0) { const m = I.micro; if (t > m.next) { m.start = t; m.kind = Math.random() < .55 ? 0 : 1; m.next = t + rand(4, 9); } const mt = t - m.start; if (mt >= 0 && mt < 1.6) micro = Math.sin(Math.PI * mt / 1.6); if (micro) { if (I.micro.kind === 0) T.smile = Math.min(1, T.smile + micro * .3); else { T.raise += micro * .45; } } }
     if (yawn) { T.open += yawn * .95; T.eye *= 1 - yawn; T.raise += yawn * .5; T.smile = lerp(T.smile, 0, yawn); }
     for (const key in T) cur[key] = lerp(cur[key], T[key], k);
     I.phase = (I.phase + dt * Math.max(4, v.rr) / 60) % 1; const b = breathCurve(I.phase);

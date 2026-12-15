@@ -94,6 +94,12 @@ export function doAct(label, mins, fn, kind) {
 
 export function onReply(m, r) {
   const Ax = A();
+  if (m.social && ['ward-thanks','ward-later'].includes(r.act)) {
+    if (m.done) return;
+    m.done = true; m.read = true;
+    Ax.msg({ from: m.from, text: r.act === 'ward-thanks' ? 'Of course. We look out for each other around here.' : 'Absolutely. I will catch you later. Give me a shout if you need a hand.', urgent: false });
+    save(); render(); return;
+  }
   if (r.act === 'goto') { m.done = true; m.read = true; return enterRoom(r.pid); }   // the choice is made: the other replies are gone
   if (r.act === 'delegate') { ui.ov = 'deleg'; ui.delegMsg = null; m.done = true; }
   if (r.act === 'sbar') { ui.ov = 'sbar'; ui.sbar = { pid: r.pid, picked: [], req: null, reply: null, msg: m.id }; }

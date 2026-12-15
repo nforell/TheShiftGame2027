@@ -57,5 +57,5 @@ export function wardMoment(api) {
     'There is a thank-you card on the staff noticeboard. They remembered the whole team.'
   ];
   const index = ((G.prof.continuity?.shifts || 0) + G.s.caseId.length) % lines.length;
-  api.msg({ from: C().cna, text: (team?.shifts >= 2 ? 'Good to be working with you again. ' : '') + lines[index], urgent: false });
+  api.msg({ from: C().cna, text: (team?.shifts >= 2 ? 'Good to be working with you again. ' : '') + lines[index], urgent: false, social: true, replies: [{ label: 'Thanks for thinking of me.', act: 'ward-thanks' }, { label: 'Catch you when things settle down.', act: 'ward-later' }] });
 }
