@@ -18,7 +18,7 @@
   --scene-blanket-2:#32525f;--scene-floor:#253645;--scene-table:#736459;
 }
 body:has(.hub),body:has(.shifts),body:has(.dr){background:#0a1422}
-.hub,.shifts,.dr{--mint:#6af0d4;--mist:#bacbdc;--rim:#29394c}
+.hub,.shifts,.dr{--mint:#a6dcc9;--mist:#bacbdc;--rim:#29394c}
 .hub{max-width:1240px;padding:0 clamp(18px,4vw,44px) 24px;color:#f6f9ff}
 .hub .h2-top{height:78px;margin:0;gap:18px}
 .hub .mark,.shifts .mark{padding:0;color:#fff;background:none;font:700 1.8rem var(--sign);letter-spacing:.03em;gap:10px;cursor:default}
@@ -170,4 +170,23 @@ body:has(.hub),body:has(.shifts),body:has(.dr){background:#0a1422}
  .report .dana span,.st-intro p{max-width:100%}
  .report .dana,.st-intro{background-size:100% 100%,auto 304%;background-color:#071626;background-blend-mode:normal,luminosity}
  .pr-hero,.deb-hero{background-size:100% 100%,auto 304%}
+}
+/* The backdrop is painted separately from the equipment and patient. */
+svg.scene{background:var(--bedside) center/cover no-repeat;--scene-blanket:#78938c;--scene-pillow:#dedaca;--scene-sheet:#e9e3cf;--scene-headboard:#536158}
+.room-top,.hall-wrap{background:#243735}
+.dr .dr-bust,.dr .dr-pt .dr-pface{background:linear-gradient(90deg,#10232240,#07141866),var(--bedside) center/cover}
+.dr .dr-bust,.dr .dr-pt .dr-pface,.room-top,.hall-wrap,.dr-opt,.dr-pt,.dr-scene,.dr-stage,.skill,.resource,.keyart,.sh-intro,.st-intro,.sc{border-radius:9px}
+.hub,.shifts,.dr{--mint:#a6dcc9;--mist:#c4cecb;--rim:#354648}
+body:has(.hub),body:has(.shifts){background:#101c21}
+.hub .resource,.hub .hn-menu,.shifts .hn-menu{background:#1c2b30}
+.skill{aspect-ratio:1.65}
+.skill-icon,.launch .btn,.hub .hn-menu{border-radius:7px}
+.skill-icon{color:#ecdec1}
+.skill strong{font-family:var(--sign);font-size:1.7rem}
+.sc .sc-sky{background-size:100% 100%,auto 302%;background-position:center,70% var(--light,0%)}
+.sh-intro:before{background-size:100% 100%,auto 302%;background-position:center,85% 50%}
+@media(max-width:650px){
+ .skill{aspect-ratio:auto}
+ .skill strong{font-size:1.3rem}
+ .sh-intro:before{background-size:100% 100%,auto 150%;background-position:center,82% 100%}
 }

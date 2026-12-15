@@ -18,18 +18,24 @@
     if (a < 1140) return ['#f5c48e', '#b9a9c6'];     // golden hour
     return ['#e59a78', '#3f4d7a'];                   // dusk
   }
-  // Fixed skyline geometry keeps the view stable while the clock and lighting change.
-  function skyline(night) {
-    const towers = [36, 47, 30, 64, 49, 38, 57, 76, 55, 39, 31, 45, 27];
-    return `<g pointer-events="none">
-      <path d="M40 167L65 151 80 159 105 142 126 153 155 140 175 149 207 132 222 138V212H40Z" fill="#566884" opacity=".4"/>
-      ${towers.map((height,i) => `<g transform="translate(${40 + i * 14} ${212 - height})">
-        <rect width="14" height="${height}" fill="${night ? '#132744' : '#4b7080'}" opacity=".77"/>
-        <rect width="4" height="${height}" fill="#ffdeae" opacity="${night ? .06 : .36}"/>
-        <path d="M7 5v${height-9}M11 6v${height-10}" stroke="${night ? '#ffd789' : '#def7ff'}" stroke-width="2" stroke-dasharray="3 ${4 + i%4}" opacity=".7"/>
-      </g>`).join('')}
-      <path d="M46 46h40l-40 66zM54 210l122-164h18L72 210z" fill="white" opacity=".12"/>
-      <path d="M31 218h200" stroke="var(--scene-frame)" stroke-width="8"/>
+  // Live layers behind the patient. The doorway mask and window use the
+  // same 1030 x 410 crop as the wall plate. No interactive targets here.
+  function corridor(gid,night) {
+    return `<g pointer-events="none" aria-hidden="true">
+      <rect y="30" width="1030" height="410" fill="#081a35" opacity="${night ? .53 : .08}"/>
+      <clipPath id="${gid}doorway"><path d="M980 115L1030 95V428L980 406Z"/></clipPath>
+      <g clip-path="url(#${gid}doorway)">
+        <g class="rounding" fill="#172a30">
+          <path d="M-10 145Q-17 119 -3 117Q12 114 14 126L12 131L16 137L12 138L9 146H4L4 156H-10Z"/>
+          <path d="M-11 148L6 151 17 166 14 198 21 224 -18 225 -15 200 -21 163Z" fill="#254247"/>
+          <path d="M6 151L17 166 14 198 9 181 7 159Z" fill="#ab996a"/>
+          <path class="stride" d="M-16 217L1 219 0 261 -6 298 5 303 4 307 -18 307 -15 264Z"/>
+          <path class="stride other" d="M-1 218H17L15 254 10 298 21 304 20 307H-1L2 263Z"/>
+          <path class="swing" d="M-10 162Q-4 152 2 169L1 194 11 219 7 227 1 219 -12 195Z" fill="#101f28"/>
+        </g>
+      </g>
+      <path class="window-beam" d="M45 202H265L585 440H204Z" fill="${night ? '#9caace' : '#ffdfa0'}" opacity=".1"/>
+      <ellipse cx="510" cy="408" rx="288" ry="24" fill="#10181d" opacity=".46"/>
     </g>`;
   }
   /* Interior light by time of day: [warm light color, strength]. Rooms are lit; night just dims the edges. */
@@ -58,7 +64,7 @@
 
   /* Room scene. The patient is a live rig character centered at x 515; f = scene flags from the case; v = rig inputs. */
   function room(def, s, P, f, v, callLight, tension) {
-    const [s1, s2] = sky(s.t), gid = 'r' + (++uid), X = 515, R = S.rig, [lc, ls] = lamp(s.t), night = isNight(s.t), kind = kindOf(s), acc = ACCENT[kind];
+    const gid = 'r' + (++uid), X = 515, R = S.rig, [lc, ls] = lamp(s.t), night = isNight(s.t), kind = kindOf(s), acc = ACCENT[kind];
     const Hc = def.look.head.h, B = 150 + Hc * 1.2 + 100;       // blanket top in room coordinates
     let back = '', front = '', mon = 0;   // mon: the bedside monitor's alarm level (0 quiet, 1 out of range, 2 needs someone now)
     // headwall with outlets and oxygen flowmeter
@@ -88,7 +94,9 @@
       ${ivOn ? `<path d="M263 204 C 262 280 360 300 ${X - 50} ${B + 16}" stroke="${line}" stroke-width="${blood ? 3 : 2.4}" fill="none"/>` : ''}`);
     if (f.pca) back += hot('pca', 'PCA pump', `<rect x="244" y="212" width="36" height="40" rx="5" fill="#EFE6D2" stroke="#9A8E72"/><rect x="250" y="218" width="24" height="10" rx="2" fill="#2F6B5A"/><circle cx="262" cy="240" r="4" fill="#C84B3A"/><path d="M262 252 C 270 330 330 350 ${X - 190} 360" stroke="#6E6A60" stroke-width="2.4" fill="none"/><rect x="${X - 196}" y="352" width="16" height="28" rx="6" fill="#C84B3A" stroke="#7C2A20"/>`);
     if (f.papers) back += hot('papers', 'Sketches', `<g transform="rotate(-4 330 150)"><rect x="300" y="104" width="54" height="70" fill="#FBF8EF" stroke="#D8D0BC"/><path d="M308 150 q12 -30 28 -6 q8 12 12 -8" stroke="#3A5A8C" stroke-width="2" fill="none"/><circle cx="328" cy="124" r="9" fill="none" stroke="#C8553D" stroke-width="2"/></g><g transform="rotate(5 380 170)"><rect x="352" y="134" width="46" height="60" fill="#FBF8EF" stroke="#D8D0BC"/><path d="M358 180 l10 -24 l8 16 l10 -20" stroke="#2E7C78" stroke-width="2" fill="none"/></g><g transform="rotate(8 680 150)"><rect x="652" y="112" width="52" height="66" fill="#FBF8EF" stroke="#D8D0BC"/><path d="M660 160 q16 -34 34 0 M664 130 h28" stroke="#8C3A7A" stroke-width="2" fill="none"/></g><g transform="rotate(-7 740 190)"><rect x="716" y="160" width="48" height="60" fill="#FBF8EF" stroke="#D8D0BC"/><path d="M722 200 c8 -18 16 8 24 -10 s10 6 12 -4" stroke="#C8553D" stroke-width="2" fill="none"/></g>`);
-    back += `<rect x="409" y="112" width="212" height="170" rx="26" fill="${psy ? wood : 'var(--scene-headboard)'}"/><ellipse cx="${X}" cy="238" rx="122" ry="46" fill="var(--scene-pillow)"/>`;
+    back += `<rect x="409" y="112" width="212" height="170" rx="26" fill="${psy ? wood : 'var(--scene-headboard)'}"/><path d="M386 251L399 135Q394 117 420 125Q517 138 620 123L644 252 610 276 401 266Z" fill="var(--scene-pillow)" stroke="#9b9988" stroke-width="2"/>
+      <path d="M397 135L436 152 406 149 416 213 462 237 395 251ZM621 127L553 170 609 151 584 217 635 239Z" fill="#566771" opacity=".27"/>
+      <path d="M401 137l25 12 -19 -4M619 138l-21 16 14-4" fill="none" stroke="#9e9e94" stroke-width="2"/>`;
     if (f.commode) back += hot('commode', 'Bedside commode', `<g transform="translate(140 318)"><rect x="0" y="0" width="70" height="12" rx="4" fill="#9AA6A9"/><path d="M6 12 L2 62 M64 12 L68 62" stroke="#9AA6A9" stroke-width="5"/><rect x="12" y="14" width="46" height="26" rx="5" fill="#E6EBEA" stroke="#9AA6A9"/></g>`);
     if (f.bipap) back += hot('bipap', 'BiPAP machine', `<rect x="300" y="330" width="66" height="44" rx="7" fill="#DDE4E6" stroke="#8B979A"/><rect x="310" y="338" width="30" height="14" rx="2" fill="#1d2b30"/><path d="M366 346 C 420 330 440 240 ${X - 26} 205" stroke="#B9C6CA" stroke-width="7" fill="none"/>`);
     if (f.cpap) back += hot('cpap', 'CPAP machine', `<rect x="150" y="352" width="54" height="34" rx="7" fill="#DFE3E3" stroke="#9AA4A4"/><circle cx="189" cy="369" r="7" fill="#BCC4C4"/><path d="M170 352 C 170 330 200 326 214 312" stroke="#BCC4C4" stroke-width="3" fill="none"/>`);
@@ -138,7 +146,7 @@
     // screen is the brightest thing in it.
     const atmos = (mon === 2 ? `<rect class="scene-alarm" width="1030" height="440" fill="url(#${gid}a)" pointer-events="none"/>` : '') + (night && f.tele ? `<ellipse cx="710" cy="150" rx="120" ry="70" fill="url(#${gid}g)" pointer-events="none"/>` : '');
     return `<svg class="scene ${night ? 'tod-night' : 'tod-day'} ${mon ? 'mon-' + mon : ''}" viewBox="0 30 1030 410" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Room ${def.room}. ${def.name} in bed. Select objects in the room to inspect them, or ${def.short} to speak with them.">
-      <defs><linearGradient id="${gid}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s2}"/><stop offset="1" stop-color="${s1}"/></linearGradient>
+      <defs>
       <radialGradient id="${gid}v" cx=".5" cy=".5" r=".75"><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="${tension ? '#5a0f0a' : '#000'}" stop-opacity="${tension ? '.38' : '.07'}"/></radialGradient>
       <radialGradient id="${gid}l" cx="${X}" cy="36" r="430" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${lc}" stop-opacity="${ls}"/><stop offset=".55" stop-color="${lc}" stop-opacity="${ls * .35}"/><stop offset="1" stop-color="${lc}" stop-opacity="0"/></radialGradient>
       <radialGradient id="${gid}p"><stop offset="0" stop-color="${lc}" stop-opacity="${night ? .2 : .14}"/><stop offset="1" stop-color="${lc}" stop-opacity="0"/></radialGradient>
@@ -147,20 +155,9 @@
       <linearGradient id="${gid}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#000" stop-opacity=".06"/></linearGradient>
       <radialGradient id="${gid}a" cx=".5" cy=".5" r=".72"><stop offset=".55" style="stop-color:var(--scene-alarm);stop-opacity:0"/><stop offset="1" style="stop-color:var(--scene-alarm);stop-opacity:.34"/></radialGradient>
       <radialGradient id="${gid}g"><stop offset="0" style="stop-color:var(--scene-glow);stop-opacity:.28"/><stop offset="1" style="stop-color:var(--scene-glow);stop-opacity:0"/></radialGradient></defs>
-      <rect width="1030" height="440" fill="var(--scene-wall)"/><rect width="1030" height="378" fill="url(#${gid}w)"/>
-      <rect y="292" width="1030" height="86" fill="${acc}" opacity=".2"/><path d="M0 292 H1030" stroke="${acc}" stroke-width="4" opacity=".55"/><rect y="378" width="1030" height="62" fill="var(--scene-floor)"/><path d="M0 378 H1030" stroke="var(--scene-trim)" stroke-width="5"/><rect y="381" width="1030" height="59" fill="url(#${gid}f)"/>
+      ${corridor(gid,night)}
       <rect width="1030" height="440" fill="url(#${gid}l)" pointer-events="none"/>
-      <g><rect x="${X - 74}" y="30" width="148" height="9" rx="4" fill="#FFF9EC" stroke="var(--scene-trim)" stroke-width="1.5"/><rect x="${X - 60}" y="36" width="120" height="3" rx="1.5" fill="${lc}" opacity=".9"/></g>
-      <g pointer-events="none">
-        <path d="M16 30v260m221-260v260m555-260v260m221-260v260" stroke="#132b45" opacity=".09" stroke-width="2"/>
-        <path d="M0 300h1030M0 369h1030" stroke="#fff" opacity=".24" stroke-width="2"/>
-        <path d="M0 32h1030v10H0Z" fill="#0a213e" opacity=".09"/>
-        <path d="M0 411h1030M110 378l-36 62m214-62-16 62m470-62 16 62m162-62 36 62" stroke="#284658" opacity=".14" stroke-width="2"/>
-        <ellipse cx="${X}" cy="414" rx="266" ry="23" fill="#102131" opacity=".14"/>
-      </g>
-      ${wallArt(kind, s, !!f.tele)}
-      <polygon points="40,212 222,212 470,440 0,440" fill="${night ? '#9FB4E0' : s1}" opacity="${night ? .08 : .24}"/>
-      <g><rect x="40" y="42" width="182" height="170" rx="5" fill="url(#${gid}s)" stroke="var(--scene-frame)" stroke-width="9"/><path d="M40 176 q44 -26 90 -8 q44 14 92 -12 V212 H40Z" fill="#8AA99A" opacity=".55"/>${isNight(s.t) ? '<circle cx="178" cy="78" r="13" fill="#F4EBD0" opacity=".9"/><circle cx="184" cy="74" r="11" fill="#2a3558" opacity=".9"/><circle cx="70" cy="64" r="1.6" fill="#fff"/><circle cx="104" cy="96" r="1.2" fill="#fff"/><circle cx="200" cy="112" r="1.2" fill="#fff"/>' : ''}${skyline(night)}<path d="M131 42 V212 M40 127 H222" stroke="var(--scene-frame)" stroke-width="5"/>${f.psych ? `<g stroke="var(--scene-frame)" stroke-width="1.1" opacity=".55">${Array.from({ length: 12 }, (_, i) => `<path d="M${40 + i * 16} 42 V212"/>`).join('')}${Array.from({ length: 11 }, (_, i) => `<path d="M40 ${42 + i * 16} H222"/>`).join('')}</g>` : ''}</g>
+      ${wallArt(kind,s,!!f.tele)}
       <ellipse cx="${X}" cy="250" rx="360" ry="190" fill="url(#${gid}p)" pointer-events="none"/>${back}${person}${front}${light}
       ${night ? `<rect width="1030" height="440" fill="url(#${gid}n)" pointer-events="none"/>` : ''}<rect width="1030" height="440" fill="url(#${gid}v)" pointer-events="none"/>${atmos}
     </svg>`;

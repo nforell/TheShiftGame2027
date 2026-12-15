@@ -44,8 +44,10 @@ fonts = ''.join('@font-face{font-family:"%s";font-weight:%s;font-display:swap;sr
     ('Atkinson Hyperlegible Next','200 800','atkinson-hyperlegible-next-latin-wght-normal.woff2'),
     ('Barlow Condensed','700','barlow-condensed-latin-700-normal.woff2')])
 art = ':root{--ward:' + embed(src/'art'/'shift.webp') + ';--skills:' + embed(src/'art'/'skills.webp') + '}'
-scenes = ':root{--scenes:' + embed(src/'art'/'rounds.webp') + '}'
-css=fonts + art + scenes + mincss((src/'styles.css').read_text() + (src/'ward.css').read_text())
+scenes = ':root{--bedside:' + embed(src/'art'/'bedside.webp') + ';--scenes:' + embed(src/'art'/'rounds.webp') + '}'
+ambient = (src/'ambient.css').read_text()
+steam = (src/'steam.svg').read_text().strip()
+css=fonts + art + scenes + ambient + mincss((src/'styles.css').read_text() + (src/'ward.css').read_text())
 # Clinical review: each shift's content hash (its case file + story file), so the game can tell a reviewed shift
 # from one that changed after review. See src/review.js and docs/CLINICAL-REVIEW.md.
 import hashlib, json, sys
@@ -119,7 +121,7 @@ html=f'''<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&family=Atkinson+Hyperlegible+Mono:wght@200..800&family=Barlow+Condensed:wght@500;600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 <style>{css}</style></head>
-<body><div id="app"></div>
+<body><template id="ambient-coffee">{steam}</template><div id="app"></div>
 {datablocks}{caseblocks}<script>{js}</script>
 <script>if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {{}}));</script></body></html>'''
 root=pathlib.Path(__file__).parent; dist=root/'dist'
@@ -135,7 +137,7 @@ tel='<script>'+minjs((src/'config.js').read_text()+'\n'+(src/'telemetry.js').rea
 _tz = subprocess.run(['node', str(root/'tools'/'teaser.js')], capture_output=True)
 if _tz.returncode: raise SystemExit('teaser.js failed: ' + _tz.stderr.decode()[:2000])
 teaser = '<script>' + minjs('window.Shift = window.Shift || {}; window.Shift.teaser = ' + _tz.stdout.decode() + ';\n' + (src/'rig.js').read_text()) + '</script>'
-(dist/'index.html').write_text((root/'site'/'index.html').read_text().replace('<!--TELEMETRY-->', tel).replace('<!--TEASER-->', teaser).replace('/*WARD*/', fonts + art + mincss((src/'landing.css').read_text())))
+(dist/'index.html').write_text((root/'site'/'index.html').read_text().replace('<!--TELEMETRY-->', tel).replace('<!--TEASER-->', teaser).replace('<!--STEAM-->', steam).replace('/*WARD*/', fonts + art + scenes + ambient + mincss((src/'landing.css').read_text())))
 # Installable app: manifest, icons, and a service worker whose cache name follows the app version.
 import re
 ver=re.search(r"version: '([^']+)'", (src/'config.js').read_text()).group(1)

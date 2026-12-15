@@ -53,6 +53,7 @@ export function vHome() {
       <button class="btn btn-quiet hn-menu" data-act="menu" aria-label="Menu: settings, how it plays and more">${ICON.menu}</button>
     </header>
     <section class="keyart" aria-labelledby="round-title">
+      ${document.getElementById('ambient-coffee')?.innerHTML || ''}
       <div class="kicker">Nursing simulator</div>
       <h1 id="round-title">${saved ? 'Shift in progress' : 'Quick round'}</h1>
       <p>${saved ? `${esc(saved.title)} · ${hhmm(saved, g.t)}` : 'Five patients. Three minutes. <br>What will you do first?'}</p>
@@ -97,7 +98,7 @@ export function vShifts() {
           <span class="sc-sky"></span>
           <span class="sc-time"><b>${hhmm(k, 0)}</b><small>${TOD[tm]}</small><small>to ${hhmm(k, k.length)}</small></span>
           ${on ? `<span class="sc-sel">${ICON.tick}Selected</span>` : ''}
-          <span class="sc-cast">${shown.map((d) => R.still(d.id, 'sc-bust')).join('')}${more > 0 ? `<span class="sc-more">+${more}</span>` : ''}</span>
+          <span class="sc-cast">${shown.map((d) => on ? R.bust(d.id, {}, 'sc-bust') : R.still(d.id, 'sc-bust')).join('')}${more > 0 ? `<span class="sc-more">+${more}</span>` : ''}</span>
           <span class="sc-floor"></span>
         </span>
         <span class="sc-body">

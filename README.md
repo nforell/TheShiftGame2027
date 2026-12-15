@@ -13,9 +13,11 @@ The deployed site (Vercel, serving `dist/`) has a beta landing page at `/` (sour
 
 ![The Shift game menu](docs/previews/menu.jpg)
 
-[Mobile menu](docs/previews/mobile.jpg) · [Nurses’ station](docs/previews/station.jpg) · [Bedside](docs/previews/room.jpg)
+[Mobile menu](docs/previews/mobile.jpg) · [Nurses’ station](docs/previews/station.jpg) · [Bedside](docs/previews/room.jpg) · [Bedside motion preview](docs/previews/bedside.mp4)
 
 Menu, shift and drill styles are in `src/ward.css`. The landing page uses `src/landing.css`. The build embeds original AI-generated WebP illustrations from `src/art/` and two licensed font files from `tests/fonts/`. The skill sprite runs left to right in two rows. The ward sprite runs from day to evening to night, selected using simulated time. Clinical signals use the existing state and scoring logic.
+
+The illustrated menu uses a still painting with light and steam layers. The game renders patients and staff as articulated SVGs in `src/rig.js`. The selected shift shows live portraits while inactive cards use cached stills. Room motion and lighting are in `src/art.js` and `src/ambient.css`. Run `python tests/ward_motion.py` after building to check the character transforms and reduced motion behavior.
 
 ## Keep it simple: the front door
 The core thesis: **one patient, one moment, one decision.** The home screen is one big Play button, four drills, and the deeper modes. A new player is one tap from their first decision.

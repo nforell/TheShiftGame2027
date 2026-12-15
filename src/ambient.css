@@ -1,0 +1,27 @@
+/* Ward motion is opt-in for full motion. Keep the artwork fixed. */
+@media (prefers-reduced-motion:no-preference){
+ html:not([data-motion=reduced]) :is(.keyart,.hero,.st-intro,.sh-intro,.report .dana,.sc-art){isolation:isolate;position:relative;overflow:hidden}
+ html:not([data-motion=reduced]) :is(.keyart,.hero,.st-intro,.sh-intro,.report .dana,.sc-art)::after{
+   content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+   background:linear-gradient(114deg,transparent 41%,#fff0ba21 56%,transparent 73%);
+   animation:cloud-light 16s ease-in-out infinite alternate
+ }
+ html:not([data-motion=reduced]) .rounding{animation:pass-door 15s linear infinite}
+ html:not([data-motion=reduced]) .stride{transform-origin:0 220px;animation:walk-step .88s ease-in-out infinite alternate}
+ html:not([data-motion=reduced]) .other{animation-delay:-.88s}
+ html:not([data-motion=reduced]) .swing{transform-origin:0 162px;animation:walk-step .88s ease-in-out infinite alternate-reverse}
+ html:not([data-motion=reduced]) .window-beam{animation:daylight 11s ease-in-out infinite alternate}
+}
+@keyframes cloud-light{from{transform:translateX(-17%);opacity:.22}to{transform:translateX(12%);opacity:.94}}
+@keyframes daylight{from{opacity:.025}to{opacity:.19}}
+@keyframes pass-door{0%,15%{transform:translate(944px,0)}18%{transform:translate(995px,-3px)}21%,100%{transform:translate(1057px,0)}}
+@keyframes walk-step{from{transform:rotate(-23deg)}to{transform:rotate(23deg)}}
+.coffee{display:none}
+@media(min-width:1020px) and (prefers-reduced-motion:no-preference){
+ html:not([data-motion=reduced]) .coffee{display:block;position:absolute;pointer-events:none;width:100%;height:auto;left:0;top:23%;transform:translateY(-23%)}
+ html:not([data-motion=reduced]) .hero .coffee{width:auto;height:100%;top:0;left:50%;transform:translateX(-50%)}
+ .coffee path{stroke-dasharray:68 210;opacity:0;animation:steam 4.6s linear infinite}
+ .coffee path:nth-child(2){animation-delay:-1.3s}
+ .coffee path:nth-child(3){animation-delay:-3.1s}
+}
+@keyframes steam{0%{stroke-dashoffset:68;opacity:0}30%{opacity:.22}100%{stroke-dashoffset:-146;opacity:0}}
