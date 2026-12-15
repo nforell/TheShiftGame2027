@@ -1,3 +1,4 @@
+import { continuityRoom } from './continuity.js';
 /* The Shift — UI: The patient's room: the task timeline, assessment, care, meds, talking, delegation, critical moments and consequence cards. */
 import { examMap } from './bedside.js';
 import { aideSuggest } from './core.js';
@@ -341,7 +342,7 @@ export function vRoom() {
   const bg = P.bgs && P.bgs.length ? P.bgs[P.bgs.length - 1] : null;
   const body = ui.dock === 'brain' ? paneBrain(d, P) : ui.dock === 'assess' ? paneAssess(d, P) : ui.dock === 'care' ? paneCare(d, P) : ui.dock === 'meds' ? paneMeds(d, P) : paneTalk(d, P);
   const talking = ui.ov === 'dialog' && !!ui.dlg;
-  return `<main class="roomv ${talking ? 'talking' : ''}">
+  return `<main class="roomv ${talking ? 'talking' : ''}">${continuityRoom(G.s.loc)}
     <div class="room-top ${/\bmon-2\b/.test(sceneSvg.slice(0, 200)) ? 'alarming' : ''} ${ui.enter ? 'enter' : ''} ${ui.flash ? 'flash-' + ui.flash : ''} ${talking ? 'talking' : ''}">
       ${sceneSvg}
       ${speech(d, P, fl)}

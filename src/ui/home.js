@@ -1,3 +1,4 @@
+import { continuityHome } from './continuity.js';
 /* The Shift — UI: The header, the home screen and the full-shift picker. */
 import { careerHTML, starSvg } from './awards.js';
 import { helpers } from './core.js';
@@ -65,6 +66,8 @@ export function vHome() {
       ${newbie || !DS ? '' : `<button class="hard-link" data-act="dr-start" data-k="hard">NCLEX-level round →</button>`}
     </section>
     ${DS ? `<section class="h2-sec"><h2>Skill drills</h2><div class="h2-grid">${DS.kinds.map(badge).join('')}</div></section>` : ''}
+    ${continuityHome()}
+    ${G.prof.continuity?.shifts ? careerHTML() : ''}
     ${(NG && NG.bank) || S.ref ? `<section class="h2-sec"><h2>Study</h2><div class="h2-deep">
       ${NG && NG.bank ? more('practice', 'NCLEX practice', `${NG.count.cases()} case studies · ${NG.count.bank()} questions`, 'ngn') : ''}
       ${S.ref ? more('ref', 'Pocket reference', 'Quick cards for the floor and the exam', 'ref') : ''}

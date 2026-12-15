@@ -1,3 +1,4 @@
+import { recordContinuity, wardMoment } from './continuity.js';
 /* The Shift — UI: Game flow: starting and resuming a shift, spending time, care XP, the aide, first-run flags. */
 import { hint, reduced } from './actions.js';
 import { A, AIDE_DUE, AIDE_ROUTINE, C, CASES, CJ, CL, E, FM, FX, G, OR, ORK, R, RW, TEL, cna, cnaAway, def, esc, face, gone, here, locked, orLoad, orSave, ui } from './ctx.js';
@@ -58,6 +59,7 @@ export function spend(mins, fn, until) {
   const track = G.s && !G.s.ended && (ui.view === 'station' || ui.view === 'room');
   const before = track ? openSnap() : null, pendingDeleg = G.s.deleg.filter((x) => !x.done).map((x) => x), t0 = G.s.t;
   const why = E.perform(G.s, mins, fn, until);
+  wardMoment(A());
   if (track) {
     pendingDeleg.filter((x) => x.done && !x.dropped).forEach((x) => { const tk = C().delegation.tasks.find((k) => k.id === x.id); A().log(x.pid, `${cna().name} finished: ${tk.label.toLowerCase()}.`, 'act'); G.s.log[G.s.log.length - 1].label = `${cna().name}: ${tk.label.toLowerCase()}`; });
     const after = G.s.ended ? {} : openSnap(), nowMs = Date.now();
@@ -179,6 +181,7 @@ export function endShift() {
   L.ups.forEach((u) => R0.lines.push({ k: `${RW.TRACKS.find((x) => x.id === u.id).label}: ${RW.TIER[u.tier]}`, v: u.tier * 100 }));
   R0.earned = R0.earned.concat(L.badges);
   if (L.xp) { R0.total += L.xp; R0.after += L.xp; R0.lvAfter = RW.level(R0.after); G.prof.xp = R0.after; }
+  recordContinuity(d);
   G.prof.runs.unshift({ at: Date.now(), score: d.overall, rating: d.rating, caseId: G.s.caseId });
   TEL.track('shift_complete', { case: G.s.caseId, score: d.overall, rating: d.rating, stars: G.s.reward.stars, ended_early: G.s.t < C().length - 30, game_min: Math.round(G.s.t), wall_min: G.s.wall0 ? Math.round((Date.now() - G.s.wall0) / 60000) : null, good_calls: d.judg.filter((j) => j.delta > 0).length, misses: d.judg.filter((j) => j.delta < 0).length, poor_outcomes: d.outcomes.filter((o) => o.tone === 'bad').length, hints_used: (C().novaCredits || 3) - G.s.nova, attempt: G.prof.done[G.s.caseId] });
   if (CL) CL.recordRun({ case_id: G.s.caseId, score: d.overall, stars: G.s.reward.stars, minutes: G.s.t,

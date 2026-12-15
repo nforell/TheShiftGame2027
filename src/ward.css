@@ -396,3 +396,9 @@ svg.scene{--scene-blanket:#86b8be;--scene-headboard:#689495;--scene-pillow:#f6f3
 }
 @keyframes arrive{from{opacity:0;transform:translateY(7px)}}
 @keyframes beacon{50%{stroke-width:4}}
+.continuity{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;color:var(--ink)}
+.continuity progress{width:100%;accent-color:var(--teal);height:8px}
+.continuity summary{cursor:pointer;font-weight:650;padding:10px 0}
+.continuity article{padding:12px 0;border-top:1px solid var(--line)}
+.continuity small{display:block;color:var(--ink-2)}
+.recall{margin-bottom:12px}
