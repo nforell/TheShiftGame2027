@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy — The Shift</title>
+<meta name="description" content="What The Shift collects, why, and how to turn it off.">
+<meta name="theme-color" content="#2449A8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2322406A'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23FAF8F3' stroke-width='5'/%3E%3Cpath d='M32 32V18M32 32l-6.5 11' stroke='%23FAF8F3' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#E6EDF0;--surface:#FBFCFC;--ink:#152238;--ink-2:#4D5A6F;--line:#CAD5DB;--teal:#2449A8;
+  --serif:"Barlow Condensed","Arial Narrow",sans-serif;--sans:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#12161C;--surface:#1A1F27;--ink:#E7E4DB;--ink-2:#A0A5AE;--line:#343C48;--teal:#93B4E4}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+main{max-width:42rem;margin:0 auto;padding:clamp(1.5rem,6vw,4rem) 16px calc(3rem + env(safe-area-inset-bottom))}
+a{color:var(--teal)}
+.home{font-family:var(--serif);font-weight:700;font-size:1.1rem;letter-spacing:.04em;text-transform:uppercase;background:var(--ink);color:var(--bg);padding:.28em .55em .22em;border-radius:2px;text-decoration:none}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,6vw,2.8rem);line-height:1.1;letter-spacing:0;margin:2rem 0 .4rem}
+h2{font-size:1.1rem;margin:2.2rem 0 .4rem}
+p,li{color:var(--ink-2)}
+b{color:var(--ink)}
+.lead{font-family:var(--serif);font-size:1.15rem;color:var(--ink)}
+ul{padding-left:1.2rem}
+table{width:100%;border-collapse:collapse;margin:.6rem 0;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:.55rem .6rem .55rem 0;border-bottom:1px solid var(--line)}
+th{color:var(--ink);font-weight:600;white-space:nowrap}
+td{color:var(--ink-2)}
+@media (max-width:520px){table,tbody,tr,th,td{display:block}th{padding-bottom:0;border:0}}
+.date{font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+  <a class="home" href="/">The Shift</a>
+  <h1>Privacy</h1>
+  <p class="date">Last updated October 16, 2026</p>
+  <p class="lead">The Shift collects as little as it can to find out what's confusing, what's clinically wrong, and where people stop playing. It doesn't sell data or show ads.</p>
+
+  <h2>Your game stays on your device, unless you sign in</h2>
+  <p>Your shifts, scores, badges and settings are saved in your browser's storage. If you don't sign in, they aren't uploaded, and clearing your browser data erases them.</p>
+  <p>If you choose <b>Save your progress</b>, you sign in with an emailed link. Your email address and your game progress (scores, badges, lessons and any shift in progress) are then stored with <a href="https://supabase.com/privacy">Supabase</a>, a database service, so you can pick up on another device. Only you can read your saved progress. Signing out leaves a copy on the device you're using.</p>
+
+  <p>Signed in, each finished shift and practice question is also saved to your account as a result: the shift, your score by skill and by NCLEX clinical judgment step, the decisions marked to rethink, and how your patients did. Shifts you finished on this device before signing in are included.</p>
+
+  <h2>If you join a class</h2>
+  <p>If your instructor gives you a class code and you join, your instructor can see the name you enter and the results from shifts and practice questions you finish after joining, for as long as you're in the class. What you played before joining stays private to you. They can't see your email, your game in progress, or anything else. Other students can't see your results. You can leave the class in the game (<b>Menu → Your class</b>), and your instructor can remove you; either way, they stop seeing your results.</p>
+
+  <h2>If you buy the shift pack</h2>
+  <p>Payment is handled by <a href="https://stripe.com/privacy">Stripe</a>. The Shift never sees your card. Stripe tells us the purchase went through, and we record it on your account so every shift opens wherever you sign in.</p>
+
+  <h2>What is collected</h2>
+  <table>
+    <tr><th>Usage events</th><td>Things like "started a shift", "finished report", "finished a shift with a score of 74", and the screen you were on if you left mid-shift. Each event carries a random ID made on your device, the app version, a device type (phone, tablet or desktop), and the site or campaign that first brought you here.</td></tr>
+    <tr><th>Errors</th><td>If the game crashes, the error message and which screen it happened on, so it can be fixed.</td></tr>
+    <tr><th>Feedback you send</th><td>Whatever you write in a feedback or "Report a problem" form, and the decision it's about. Please don't include patient information or anything identifying about real people.</td></tr>
+    <tr><th>Your email, if you join the list</th><td>Used only to tell you when new shifts ship. It's linked to your random ID so the list can show who actually played.</td></tr>
+  </table>
+  <p>Not collected: your name (unless you join a class), your answers as you type them, your location, or anything from outside this site.</p>
+
+  <h2>Where it goes</h2>
+  <p>Events and feedback are stored with <a href="https://posthog.com/privacy">PostHog</a>, an analytics service, in the United States. A copy of feedback you send (with your random ID, never your account) is also kept in the game's <a href="https://supabase.com/privacy">Supabase</a> database, so it can be read in one place. Only the person who runs The Shift can see either.</p>
+
+  <h2>Turning it off</h2>
+  <ul>
+    <li>In the game: <b>Menu → Settings → Share anonymous usage → Off</b>. Anything not yet sent is deleted.</li>
+    <li>If your browser sends Do Not Track or Global Privacy Control, usage events are never sent. Feedback and signups you choose to submit still are.</li>
+    <li>To delete your account and everything saved to it: <b>Menu → Your account → Delete your account</b>. It's immediate and can't be undone.</li>
+    <li>To have your email or feedback deleted, or to unsubscribe, email <a href="mailto:nicholasforell@gmail.com?subject=The%20Shift%20privacy%20request">nicholasforell@gmail.com</a>.</li>
+  </ul>
+
+  <h2>Who it's for</h2>
+  <p>The Shift is an educational simulation for adults in nursing education and practice. It isn't a substitute for clinical instruction or your facility's policies, and it isn't meant for children.</p>
+  <p>See also the <a href="/terms/">Terms of use</a>.</p>
+
+  <h2>Changes</h2>
+  <p>If this changes in a way that matters, the date above changes and the landing page will say so.</p>
+</main>
+</body>
+</html>
