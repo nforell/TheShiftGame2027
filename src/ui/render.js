@@ -45,7 +45,8 @@ export function render(scrollTop) {
     root.dataset.light = hour < 5 || hour >= 21 ? 'night' : hour >= 13 ? 'eve' : 'day';
     h = (ui.view === 'debrief' ? '' : header());
     if (ui.view === 'debrief') h += `<header class="top"><button class="mark" data-act="home">The Shift</button><div class="where">Debrief <span class="buildtag">${esc(buildTag())}</span></div></header>`;
-    if (ui.view === 'station' || ui.view === 'room') h += ptStrip() + callBar();
+    if (ui.view === 'room') h += ptStrip();
+    if (ui.view === 'station' || ui.view === 'room') h += callBar();
     h += ui.view === 'handoff' ? vHandoff() : ui.view === 'station' ? vStation() : ui.view === 'room' ? vRoom() : vDebrief();
     h += toasts();
     if (ui.stamp) h += `<div class="stamp" role="status" aria-live="polite">${ICON.tick}<span><b>${esc(ui.stamp.text)}</b>${ui.stamp.sub ? `<small>${esc(ui.stamp.sub)}</small>` : ''}</span></div>`;

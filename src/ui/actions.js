@@ -149,7 +149,18 @@ export const handlers = {
     if (hits === r.length) Ax.judge('rank-all', 'priority', 1, 'Your first-round priorities matched an experienced charge nurse\'s.', 'Unstable or unknown first, time-critical second, stable and predictable last.');
     ui.rankDone = true; TEL.track('triage_ranked', { case: G.caseId, matched: hits, of: r.length }); render();
   },
-  'rank-go'() { ui.ov = null; spend(15, () => {}); ui.view = 'station'; G.s.view = 'station'; save(); render(true); },
+  'rank-go'(el) {
+    ui.ov = null;
+    spend(15, () => {}); // The same handoff time applies to both exits.
+    if (G.s.ended) return;
+    ui.view = G.s.view = 'station';
+    const pid = el?.dataset?.pid;
+    if (pid && pid === G.s.answers.rank[0] && here(def(pid)) && !gone(G.s.p[pid]) &&
+        !G.s.inbox.some(m => m.urgent && !m.read) && !ui.ov && !ui.critQ?.length) {
+      return enterRoom(pid);
+    }
+    save(); render(true);
+  },
   goto(el) { enterRoom(el.dataset.pid); },
   /* The Next button: walk to the room and open whatever that task needs. */
   'do-next'(el) {

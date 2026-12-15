@@ -127,11 +127,11 @@ export function fbWhere() { return G.s ? { case: G.s.caseId, game_min: Math.roun
 /* Coach tips: shown once, anchored to the thing they describe. */
 export const COACH = {
   station: [
-    { sel: '.st-intro', text: 'This is the nurses\' station, your home base. You start here and come back here between rooms to plan, read the phone and get help.' },
-    { sel: '.cmd-go', alt: '.pt-row', text: 'This card always shows the one thing to do next, and who it\'s for. Tap it and you walk straight to that room, with the right tab open. The clock only moves when you act.' },
+    { sel: '.st-intro', text: 'You’re at the nurses’ station. The clock only moves when you act. You have time to think.' },
+    { sel: '.visit', alt: '.arrival', text: 'Tap a patient to walk in. Each trip costs a minute. Review order lets you rearrange patients or read a chart for free.' },
     { sel: '.top [data-act="inbox"]', alt: '.phone', text: () => `Your unit phone. ${cna().name}, the lab, pharmacy and the doctors reach you here. Some messages need an answer.` },
     { sel: '.helpers', text: () => `Your team, always up here. Nova gives tips when you're stuck. ${cna().name}, your ${/^[A-Z]{2,}/.test(cna().role) ? cna().role : cna().role.toLowerCase()}, can take routine work like vitals off your plate: tap ${cna().name} to see what's worth handing off.` },
-    { sel: '.skip', text: 'Caught up? Skip ahead. The clock runs until something needs you, then stops.' },
+    { sel: '.skip', text: 'Use Show a suggestion if you’re stuck. When you’re caught up, Skip ahead runs the clock until the next event or 30 minutes.' },
   ],
   /* The first room is a guided walk: each "do" step waits for the player to actually do it. */
   room: [
@@ -227,7 +227,7 @@ export function ovHelp() {
     <p><b>You are the nurse.</b> This shift runs ${hhmm(C(), 0)} to ${hhmm(C(), C().length)}. The clock moves when you act (assessing, giving meds, calling, walking between rooms), and each action shows its cost. When you're caught up, <b>Skip ahead</b> at the station: the clock runs until something needs you, then stops.</p>
     <p><b>Report.</b> The outgoing nurse gives you report. Flag the lines that matter; they stay on your brain sheet all shift. Flagging everything counts against you.</p>
     <p><b>Who first.</b> After report you rank your patients. Nova tells you how her order compares, and explains why at the debrief.</p>
-    <p><b>The hallway.</b> Doors with an amber light need attention. Go into a room to assess, intervene, give or hold medications, and talk with patients and families. Tap objects in the room to inspect them.</p>
+    <p><b>The station.</b> Patient cards follow your priority order. Review order opens your notes, charts and priority controls. Show a suggestion reveals a routine next step. Go into a room to assess, intervene, give or hold medications, and talk with patients and families. Tap objects in the room to inspect them.</p>
     <p><b>The phone.</b> ${esc(cna().name)} (your ${esc(cna().role)}), pharmacy, the lab${C().unitShort ? '' : ', telemetry'} and ${esc(prov().name)} will reach you here. Some messages ask for a reply.</p>
     <p><b>Charts.</b> Vitals, labs, orders, MAR, notes. Open them from the station or any room. They don't cost time.</p>
     <p><b>Nova.</b> Your charge nurse gives ${C().novaCredits || 3} nudges per shift. She points; she doesn't answer for you.</p>
@@ -283,7 +283,7 @@ export function toasts() {
   const touring = (ui.view === 'station' && !seen('coach:station')) || (ui.view === 'room' && !seen('coach:room'));
   // A waiting floor call has its own bar at the top, and a routine message more than 20 minutes old has had its
   // moment: both stay in the phone, neither keeps a toast on screen.
-  return `<div class="toasts" aria-live="assertive">${ui.toasts.map((id) => { const m = G.s.inbox.find((x) => x.id === id); if (!m || (m.floor && !m.done) || (!m.urgent && G.s.t - m.t > 20) || (!m.urgent && ui.view === 'station' && window.innerWidth > 700) ||
+  return `<div class="toasts" aria-live="assertive">${ui.toasts.map((id) => { const m = G.s.inbox.find((x) => x.id === id); if (!m || (ui.view === 'station' && m.urgent && !m.read && !ui.ov) || (m.floor && !m.done) || (!m.urgent && G.s.t - m.t > 20) || (!m.urgent && ui.view === 'station' && window.innerWidth > 700) ||
       (!m.urgent && ui.view === 'room' && (m.pid ? m.pid !== G.s.loc : G.s.t - m.t > 3)) ||   /* in a room, only what's about this patient or just arrived */   /* at the station on a wide screen the phone panel already shows it */
       ((ui.ov || touring) && !m.urgent) || (ui.view === 'station' && !m.urgent && !(m.replies && !m.done))) return '';
     // Routine messages step aside after a few seconds of being seen (they stay in the phone); urgent ones wait for the player.

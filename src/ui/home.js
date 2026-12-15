@@ -8,9 +8,9 @@ export function header() {
   const unread = G.s.inbox.filter((m) => !m.read).length, ring = G.s.inbox.some((m) => !m.read && m.urgent);   // an urgent call rings, a routine one just counts
   const loc = ui.view === 'room' ? `${unitS()} <span aria-hidden="true">/</span> <b>${G.s.loc} ${esc(def(G.s.loc).short)}</b>` : ui.view === 'handoff' ? `${unitS()} <span aria-hidden="true">/</span> <b>Shift report</b>` : `${unitS()} <span aria-hidden="true">/</span> <b>Nurses' station</b>`;
   return `<header class="top">
-    <button class="mark" data-act="menu" aria-label="The Shift menu">The Shift</button>
+    <span class="mark" style="cursor:default">The Shift</span>
     <div class="where">${loc}</div>
-    <button class="icon-btn roster-btn" data-act="roster" aria-label="Your patients: who is who"><svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c2.4 0 4.3 1.4 5 4.3"/></svg><span class="nova-l">Patients</span></button>
+    ${ui.view === 'station' ? '' : `<button class="icon-btn roster-btn" data-act="roster" aria-label="Your patients: who is who"><svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c2.4 0 4.3 1.4 5 4.3"/></svg><span class="nova-l">Patients</span></button>`}
     ${ui.view !== 'handoff' ? `${helpers()}
     ${(() => { const m = RW.mult(G.s.streak || 0); return `<button class="xp ${m > 1 ? 'hot' : ''}" data-act="calls" aria-label="Care XP ${fmtN(G.s.xp || 0)}${m > 1 ? `, streak times ${m}` : ''}. Your shift so far">${ICON.xp}<b>${fmtN(G.s.xp || 0)}</b><b class="xp-k">${(G.s.xp || 0) >= 10000 ? ((G.s.xp || 0) / 1000).toFixed(0) + 'k' : fmtN(G.s.xp || 0)}</b>${m > 1 ? `<span class="fl">${ICON.flame}×${m}</span>` : ''}</button>`; })()}
     <button class="icon-btn ${ring ? 'ringing' : ''}" data-act="inbox" aria-label="Messages, ${unread} unread${ring ? ', one urgent' : ''}">${ICON.msg}${unread ? `<span class="badge">${unread}</span>` : ''}</button>` : ''}

@@ -29,7 +29,7 @@
     { id: 'clock', t: 6 * 60 + 58, step: 'How time works', title: 'You\'re the nurse.' },
     { id: 'report', t: 7 * 60, step: 'Take report', title: 'Take report.' },
     { id: 'rank', t: 7 * 60 + 14, step: 'Decide who\'s first', title: 'Decide who\'s first.' },
-    { id: 'station', t: 7 * 60 + 15, step: 'Follow the Next card', title: 'Home base.' },
+    { id: 'station', t: 7 * 60 + 15, step: 'Choose a room', title: 'Home base.' },
     { id: 'room', t: 7 * 60 + 20, step: 'In the room', title: 'In the room.' },
     { id: 'sbar', t: 7 * 60 + 41, step: 'Call the provider', title: 'Call for help.' },
     { id: 'team', t: 8 * 60 + 5, step: 'Work with your aide', title: 'You\'re not alone.' },
@@ -139,13 +139,10 @@
       </div>`;
     }
     if (c.id === 'station') {
-      const hall = ART.hallway({ t: 15, unit: 'Practice' }, [
-        { pid: 'or-a', room: '101', name: 'Mrs. Alvarez', light: false }, { pid: 'or-b', room: '103', name: 'Mr. Ostrowski', light: true }, { pid: 'or-c', room: '105', name: 'Ms. Abernathy', light: false }, { pid: 'x', room: '107', pending: true, eta: '09:30', label: 'Admission' },
-      ]).replace(/data-act="goto"/g, 'data-act="or" data-do="door"');
       return `<div class="or-scene or-s-station">
-        <button class="or-next ${o.door ? 'did' : ''}" data-act="or" data-do="door" data-pid="or-a" data-next="1">${icon('or-a')}<span><small>Next · 101 Mrs. Alvarez</small><b>${esc(NEXT['or-a'][1])}</b></span><i aria-hidden="true">Go ›</i></button>
+        <details class="suggest or-hint"><summary>Show a suggestion</summary><button class="or-next ${o.door ? 'did' : ''}" data-act="or" data-do="door" data-pid="or-a" data-next="1">${icon('or-a')}<span><small>Next · 101 Mrs. Alvarez</small><b>${esc(NEXT['or-a'][1])}</b></span><i aria-hidden="true">Go ›</i></button></details>
         ${o.door ? `<p class="or-cap or-door-msg">${esc(o.door)}</p>` : ''}
-        <div class="or-hall">${hall}</div>
+
         <ol class="or-pts" aria-label="Your patients">${RIGHT.map((k, i) => `<li><button data-act="or" data-do="door" data-pid="${k}"><span class="mag" aria-hidden="true">${i + 1}</span>${icon(k)}<span class="who"><b>${PT[k].room} ${esc(PT[k].short)}</b><small><em>${esc(NEXT[k][0])}</em> ${esc(NEXT[k][1])}</small></span><span aria-hidden="true">›</span></button></li>`).join('')}</ol>
         <div class="or-phone" aria-label="Unit phone"><p class="or-phone-h">Unit phone</p>${PHONE.map((m) => { const a = o.phone[m.id]; const pick = a && m.opts.find((x) => x.id === a); return `<div class="or-msg ${pick ? 'done' : ''}"><p><b>${esc(m.from)}</b> ${esc(m.text)}</p>${pick ? `<p class="or-fb ${pick.v === 2 ? 'good' : ''}">${esc(pick.fb)}</p>` : `<div class="or-rep">${m.opts.map((x) => `<button class="btn" data-act="or" data-do="phone" data-m="${m.id}" data-x="${x.id}">${esc(x.t)}</button>`).join('')}</div>`}</div>`; }).join('')}</div>
         <div class="or-team"><div>${icon('nova')}<p><b>Ask Nova</b> A few tips a shift. She points; she won\'t answer for you.</p></div><div>${icon('luis')}<p><b>Ask Luis</b> Your aide. He takes vitals, walks, turns and errands.</p></div><div class="or-skip"><span aria-hidden="true">▶▶</span><p><b>Skip ahead</b> When you\'re caught up, the clock runs until something needs you.</p></div></div>
@@ -199,7 +196,7 @@
     clock: (o) => `I'm Nova, your charge nurse. A full shift is the quick round's decisions on one unit, with a clock. The clock only moves when you do something: looking is free, and everything else costs minutes you see before you commit. Try a few actions on Mrs. Alvarez.${o.log.length >= 3 ? ' See it? Minutes are what you spend. When something takes a while, a short note tells you what came due while your hands were busy.' : ''}`,
     report: () => `Every shift starts with report from the nurse going home. It's long and most of it is noise. Tap the lines that would change what you do in your first hour. They go on your brain sheet in highlighter, and the game tracks what you caught.`,
     rank: () => `Before you leave report, decide who you'll see first. Ask yourself who could get hurt fastest. Unstable beats scheduled, and scheduled beats stable. Drag the magnets on the board into order.`,
-    station: () => `This is your home base between rooms. When you're not sure what to do, the blue Next card at the top names one thing and walks you to that room with the right tab open. Every patient on your list shows their next task too. The phone is how the lab and your aide reach you, and some messages need an answer. Try these two.`,
+    station: () => `You set the order. Tap any patient to enter that room, or reveal a suggestion. Walking takes a minute. Before you go, check the unit phone. Try replying to both messages.`,
     room: () => `In a room, look at the patient first. The Next here bar says what this patient needs now; the tabs hold the rest: To do, Assess, Care, the MAR, Talk & call. Before you give anything, check what the order asks you to check. Mr. Ostrowski's digoxin is due. Decide.`,
     sbar: () => `When something's wrong, you call the provider with an SBAR: situation, background, assessment, recommendation. Pick only what she needs to make a decision, then ask for what you want. Mrs. Alvarez can't wait.`,
     team: () => `You have an aide, Luis. He can measure and help patients move. He can't assess, decide, or give meds. Assign each task: Luis or you.`,

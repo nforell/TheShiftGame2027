@@ -105,6 +105,27 @@ export function drillHTML(d) {
   return `<section class="deb-drill" aria-labelledby="ddh"><h2 id="ddh">Practice what you missed</h2>
     <div class="dd-list">${P.map((x) => `<button class="btn dd-go k-${K[x.k].color}" data-act="deb-drill" data-k="${x.k}" data-dom="${esc(x.doms.join(', '))}"><span class="dd-k">${esc(K[x.k].name)}</span><span class="dd-t"><b>Practice this skill</b><small>${x.n} miss${x.n === 1 ? '' : 'es'} in ${esc(x.doms.join(' and ').toLowerCase())} · about 2 min</small></span><span aria-hidden="true">›</span></button>`).join('')}</div></section>`;
 }
+// Compare only the original assignment. Later admissions were never ranked.
+function firstRounds() {
+  const plan = G.s.answers?.rank;
+  if (!plan?.length) return '';
+  const visits = plan.filter(id => G.s.p[id]?.firstSeen != null)
+    .sort((a,b) => G.s.p[a].firstSeen - G.s.p[b].firstSeen);
+  const missed = plan.filter(id => !visits.includes(id));
+  const different = visits.findIndex((id,i) => plan[i] !== id);
+  const step = different >= 0 ? visits[different] : null;
+  const room = id => esc(def(id).room);
+  const prompt = step
+    ? `At ${E.clock(G.s.p[step].firstSeen)} you went to ${room(step)} ahead of ${room(plan[different])}. What changed your mind?`
+    : visits.length ? 'You followed your original order for these visits. Which new finding would have changed it?' : '';
+  return `<section class="route" aria-label="Your first visits">
+    <h2>Your first visits</h2>
+    <p>Planned order · ${plan.map(room).join(' → ')}</p>
+    ${visits.length ? `<ol>${visits.map(id => `<li><small>${E.clock(G.s.p[id].firstSeen)}</small><b>${room(id)} ${esc(def(id).short)}</b></li>`).join('')}</ol>` : ''}
+    ${missed.length ? `<p>No visit recorded for ${missed.map(room).join(', ')}.</p>` : ''}
+    ${prompt ? `<p>${prompt}</p>` : ''}
+  </section>`;
+}
 export function vDebrief() {
   const d = E.debrief(G.s), cj = CJ ? CJ.score(d.judg) : null; focusPlan(cj);
   if (!ui.mOpen || ui.mOpenFor !== (ui.fx && ui.fx.key)) {   // first look: open the weakest area in each view
@@ -125,6 +146,7 @@ export function vDebrief() {
     ${(() => { const hurt = (j) => (d.outcomes.find((o) => o.id === j.pid) || {}).tone === 'bad' ? 0 : 1, neg = d.judg.filter((j) => j.delta < 0), real = neg.filter((j) => !/-unseen$/.test(j.key || '')), w = (real.length ? real : neg).sort((a, b) => hurt(a) - hurt(b) || a.delta - b.delta || a.t - b.t)[0], pos = d.judg.filter((j) => j.delta > 0 && !(j.pid && (d.outcomes.find((o) => o.id === j.pid) || {}).tone === 'bad')), g = pos.sort((a, b) => (a.domain === 'priority') - (b.domain === 'priority') || b.delta - a.delta || a.t - b.t)[0]; return w || g ? `<section class="keyline">${w ? `<div class="kl bad"><span class="mk">The decision that mattered most</span><b>${esc(w.text)}</b><p>${esc(w.why)}</p></div>` : ''}${g ? `<div class="kl good"><span class="mk">Your best call</span><b>${esc(g.text)}</b></div>` : ''}</section>` : ''; })()}
     ${(() => { if (!STY) return ''; const n = d.outcomes.filter((o) => { const e = STY.epilogue(G.s, C(), def(o.id), G.s.p[o.id], o.tone); return e && !e.heard && e.total && !e.trust; }).length; return n ? `<p class="muted st-note">You didn't get time to sit and talk with ${n === d.outcomes.length ? 'your patients' : n === 1 ? 'one of your patients' : n + ' of your patients'} this shift, so ${n === 1 ? 'that story stays' : 'their stories stay'} short. "Sit and talk" in a room, once they're stable, fills them in.</p>` : ''; })()}
     <section class="outs" aria-label="Patient outcomes">${d.outcomes.map((o) => `<div class="out">${pface(o.id)}<div><span class="tone ${o.tone}">${{ good: 'Good outcome', mixed: 'Mixed outcome', bad: 'Poor outcome' }[o.tone]}</span><h3>${def(o.id).room} ${esc(def(o.id).short)}: ${esc(o.title)}</h3><p>${esc(o.text)}</p>${storyHTML(o)}${o.next ? `<details class="nx"><summary>What happened next in ${esc(F.where(o.next.unit))}</summary><ol class="aw-tl">${o.next.entries.map((e) => `<li class="${e.after ? 'after' : ''}"><span class="aw-tm">${e.after ? 'After your shift' : E.clock(e.t)}</span><span class="pill af-${e.st}">${F.ST[e.st]}</span><p>${esc(e.text)}</p></li>`).join('')}${o.next.later ? `<li class="after"><span class="aw-tm">Later</span><span></span><p>${esc(o.next.later)}</p></li>` : ''}</ol></details>` : ''}</div></div>`).join('')}</section>
+    ${firstRounds()}
     ${drillHTML(d)}
     <div class="deb-acts">${nx ? `<button class="btn btn-nx" data-act="dtab" data-v="nclex"><span><b>NCLEX review</b><small>${nx.left ? `${nx.left} question${nx.left === 1 ? '' : 's'} from this shift and your weakest steps` : 'Your steps, step by step'}</small></span> <span aria-hidden="true">→</span></button>` : ''}${next && d.overall >= 58 ? `<button class="btn btn-primary btn-go btn-next" data-act="next-case" data-id="${nextId}"><span><b>Next: ${esc(next.title)}</b><small>${esc(specOf(nextId).name)} · ${esc(diffLabel(nextId))}</small></span> <span aria-hidden="true">→</span></button><button class="btn" data-act="new">Play this shift again</button>` : `<button class="btn btn-primary btn-go" data-act="new">Play the shift again <span aria-hidden="true">→</span></button>${next ? `<button class="btn btn-next" data-act="next-case" data-id="${nextId}"><span><b>Or try ${esc(next.title)}</b><small>${esc(specOf(nextId).name)} · ${esc(diffLabel(nextId))}</small></span></button>` : ''}`}<button class="btn btn-quiet" data-act="home">Home</button></div>
     ${nx ? nclexCta(nx) : ''}

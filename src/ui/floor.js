@@ -1,7 +1,7 @@
 /* The Shift — UI: The nurses' station: the command bar, the patient list, the phone, floor calls, follow-up after transfers, and report to the oncoming nurse. */
 import { reduced, stamp } from './actions.js';
-import { aideSuggest, spend } from './core.js';
-import { A, A_, C, E, F, FL, FX, G, ICON, RW, admWord, ageSex, cna, cnaAway, def, esc, face, faceOf, fmtN, fromOf, gone, goneText, here, legal, liveDef, pface, prov, pts, staff, ui, who } from './ctx.js';
+import { spend } from './core.js';
+import { A, C, E, F, FL, FX, G, ICON, R, RW, rigV, unitS, admWord, ageSex, cna, cnaAway, def, esc, face, faceOf, fmtN, fromOf, gone, goneText, here, legal, liveDef, pface, prov, pts, staff, ui, who } from './ctx.js';
 import { render } from './render.js';
 import { awayShort, brainRows, fbNow, flowRows, ghostList, liveGhosts, oncoming, reviewHTML, stName, stRank, trend } from './room.js';
 import { sheet } from './sheets.js';
@@ -149,19 +149,23 @@ export function suggestIdle() {
   const d = best.d, P = G.s.p[d.id];
   return { pid: d.id, text: P.seenAt === null ? `Nobody's waiting on you. You haven't seen ${d.short} yet.` : `Nobody's waiting on you. ${d.short} hasn't seen you since ${E.clock(best.last)}: a good time to look again.`, go: `Go to ${d.room}` };
 }
+// Routine guidance is a reveal, so choosing an order in report has a payoff.
 export function cmdBar() {
-  const now = nowRows(), nx = nextKnown(), open = FL.open(G.s), top = now[0];
-  // One next step, and a count you can live with: rooms waiting, not every line item.
-  const rooms = new Set(now.map((r) => r.pid)).size, lateN = now.filter((r) => r.late && !r.blocked).length;
-  const head = now.length === 1 ? 'One thing needs you' : rooms === 1 ? `${now.length} things in one room` : `Work waiting in ${rooms} rooms`;
-  const tail = now.length > 1 ? `<small class="cmd-sub">${now.length} tasks due${lateN ? ` · <em>${lateN} overdue</em>` : ''}. Start with this one:</small>` : '';
-  const idle = suggestIdle();
-  // One big card: who, what, and a button that walks you there and opens the right tab.
-  const status = top ? `<div class="cmd-st busy nx ${lateN ? 'late' : ''} ${lateN >= 3 ? 'behind' : ''}"><p class="nx-h"><span class="cmd-n" aria-hidden="true">${now.length === 1 ? 1 : rooms}</span><b>${head}</b>${now.length > 1 ? `<small>${now.length} tasks${lateN ? ` · <em>${lateN} overdue</em>` : ''}</small>` : ''}</p><button class="cmd-go" data-act="do-next" data-pid="${top.pid}">${top.rp || top.away ? '' : pface(top.pid)}<span class="nx-t"><small>${top.late && !top.blocked ? '<em>Overdue</em> · ' : 'Next · '}${top.rp ? 'Report' : esc(def(top.pid).room + ' ' + def(top.pid).short)}</small><b>${esc(top.text)}</b></span><span class="nx-go" aria-hidden="true">Go ›</span></button></div>`
-    : `<div class="cmd-st clear"><span class="cmd-ok" aria-hidden="true">${ICON.tick}</span><div><b>You're caught up</b>${idle ? `<small>${esc(idle.text)}</small><button class="cmd-go" data-act="goto" data-pid="${idle.pid}">${esc(idle.go)} <span aria-hidden="true">›</span></button>` : '<small>Skip ahead. The clock runs until something needs you.</small>'}</div></div>`;
-  const calls = open.map((x) => { const v = FL.view(G.s, C(), x.id), w = who(v.from), left = Math.max(0, x.exp - G.s.t), pct = left / Math.max(1, x.exp - x.at); return `<button class="fcall ${pct < .4 ? 'hurry' : ''}" data-act="floor" data-id="${x.id}">${faceOf(v.from)}<span class="fc-l"><b>${esc(v.title)}</b><small>${esc(w.name)}${w.role ? ', ' + esc(w.role) : ''}</small></span><span class="fc-ring" style="--p:${pct.toFixed(2)}" aria-label="${left} minutes left"><i>${left}</i><small>min</small></span></button>`; }).join('');
-  const skip = `<button class="btn skip ${top ? '' : 'ready'}" data-act="skip" title="Moves the clock forward. It stops the moment a message, task or patient needs you.">${ICON.ff}<span><b>Skip ahead in time</b><small>${nx ? `Fast-forward to ${E.clock(nx.t)}: ${esc(nx.text)}` : 'Fast-forward up to 30 min; stops if anything needs you'}</small></span></button>`;
-  return `<section class="cmd" aria-label="Right now"><div class="cmd-row">${status}${skip}</div>${stuckTip('station')}${calls ? `<div class="fcalls"><h4>Floor calls <span>Someone on the unit needs you</span></h4>${calls}</div>` : ''}</section>`;
+  const now = nowRows(), top = now.find(r => !r.blocked);
+  const rooms = new Set(now.map(r => r.pid)).size;
+  const late = now.filter(r => r.late && !r.blocked).length;
+  const idle = !now.length && suggestIdle();
+  const lead = top ? `<button class="cmd-go" data-act="do-next" data-pid="${top.pid}">
+    <span><small>${top.late ? 'Overdue' : top.stat ? 'Now' : 'Suggested'} · ${esc(def(top.pid).room)} ${esc(def(top.pid).short)}</small>
+    <b>${esc(top.text)}</b></span><span aria-hidden="true">→</span></button>` : '';
+  const label = rooms ? `<span class="cmd-n">${rooms}</span> room${rooms === 1 ? '' : 's'} with work due` : 'Nothing due right now';
+  const show = top && (top.stat || top.late || top.rp || ui.stuck);
+  return `<section class="cmd dispatch" aria-label="Right now">
+    <div class="dispatch-head"><b>${label}</b>${late ? `<strong>${late} overdue</strong>` : ''}</div>
+    ${!top ? `<p>${now.length ? 'Waiting on pharmacy.' : idle ? esc(idle.text) : 'Advance time to the next event.'}</p>` : show ? lead :
+       `<details class="suggest"><summary>Show a suggestion</summary>${lead}</details>`}
+    ${top ? stuckTip('station') : ''}
+  </section>`;
 }
 /* Let time pass: the clock runs minute by minute and stops the moment something needs you. */
 export function skipAhead() {
@@ -218,36 +222,83 @@ export function flagTime(text) {   // minutes from now to the first clock time i
   return ((at - now + 720 + 1440) % 1440) - 720;
 }
 export const flagNear = (text) => { const d = flagTime(text); return d === null ? '' : d >= 0 && d <= 15 ? 'near' : d < 0 && d >= -30 ? 'past' : ''; };
+function patientCard(d, index) {
+  const P = G.s.p[d.id], away = gone(P), r = nextFor(d.id);
+  const lamp = !away && (P.callLight || P.bell), prn = !away && prnDue(d, P);
+  const urgent = G.s.inbox.some(m => m.pid === d.id && m.urgent && !m.read);
+  const flags = flagsFor(d.id);
+  const pin = flags.find(t => flagNear(t) === 'past') || flags.find(t => flagNear(t) === 'near');
+  const note = pin || (P.seenAt === null && flags[0]);
+  const help = G.s.deleg.filter(x => x.pid === d.id && !x.done && !x.dropped)
+    .map(x => {
+      const task = C().delegation.tasks.find(t => t.id === x.id);
+      return `${cna().name} · ${task?.label || 'Task in progress'} · ${E.clock(x.due)}`;
+    });
+  // Only show observations already on the chart, never the engine's live values.
+  const v = !away && A().lastVitals(d.id);
+  const observed = v && v.SBP != null && v.DBP != null && v.HR != null
+    ? `${E.clock(v.t)} · BP ${v.SBP}/${v.DBP} · HR ${v.HR}` : '';
+  const due = r && (r.late && !r.blocked ? 'Overdue' : r.stat ? 'Now' : r.t > G.s.t ? E.clock(r.t) : 'Due');
+  const task = away ? (P.out ? awayShort(P) : goneText(P)) : r ? r.text : 'Nothing due in the next 30 min';
+  const signal = [urgent && 'Urgent message', lamp && 'Call light', prn && `PRN reassessment ${prn.late ? 'overdue' : 'due'}`].filter(Boolean);
+  const label = [away ? 'Follow up' : 'Visit', d.room, d.name, ageSex(d), liveDef(d).dx,
+    liveDef(d).legal, liveDef(d).code, ...signal, ...help, due, task, note || observed].filter(Boolean).join(', ');
+  return `<button type="button" class="pt-row door visit ${away ? 'gone' : ''} ${urgent || lamp || prn || due === 'Overdue' || due === 'Now' ? 'lit' : ''}"
+      data-act="${away ? 'away' : 'goto'}" data-pid="${d.id}" aria-label="${esc(label)}">
+    <span class="visit-face">${R.bust(d.id, rigV(d.id),'cast-face')}<b>${esc(d.room)}</b></span>
+    <span class="visit-info">
+      <span class="visit-meta">#${index + 1} · ${away ? 'Off unit' : lastSeen(P)} <span aria-hidden="true">→</span></span>
+      <strong>${esc(d.name)} <small>${ageSex(d)}</small></strong>
+      <span class="visit-dx">${esc(liveDef(d).dx)}</span>
+      <span class="visit-signals">${legal(d)}${codeChip(d)}${signal.map(t => `<span class="chip alert ${t.startsWith('PRN') ? 'door-note' : ''}">${t}</span>`).join('')}
+        ${P.read && !away ? `<span class="chip read st-${P.read.st}">${esc(stName(P.read.st))}${trend(P)}</span>` : ''}
+        ${pin ? `<span class="chip pin-${flagNear(pin)}">Flagged ${HHMM.exec(pin)[0]}</span>` : ''}</span>
+      ${help.map(text => `<span class="visit-help">${esc(text)}</span>`).join('')}
+      ${note ? `<span class="visit-note">${esc(note)}</span>` : observed ? `<span class="visit-obs">${esc(observed)}</span>` : ''}
+    </span>
+    <span class="visit-task"><b>${away ? 'Follow up' : due || 'Clear'}</b>${esc(task)}</span>
+  </button>`;
+}
+
+function roundsProgress() {
+  const team = pts().filter(d => !gone(G.s.p[d.id]));
+  if (!team.length) return '';
+  const handoff = G.s.t >= C().length - 60;
+  const n = team.filter(d => handoff ? G.s.report?.[d.id] : G.s.p[d.id].seenAt != null).length;
+  return `<div class="round-meter"><span>${handoff ? 'Report given' : 'Patients visited'} <b>${n} / ${team.length}</b></span>
+    <span class="meter-bars" aria-hidden="true">${team.map((_,i) => `<i class="${i<n?'on':''}"></i>`).join('')}</span></div>`;
+}
+
 export function vStation() {
-  const doors = C().patients.map((d) => { const P = G.s.p[d.id]; if (!here(d)) return { pid: d.id, room: d.room, pending: true, eta: E.clock(d.arrives), label: admWord(d) }; const light = !gone(P) && (P.callLight || !!P.bell || G.s.inbox.some((m) => m.pid === d.id && m.urgent && !m.read)); const prn = gone(P) ? null : prnDue(d, P); return { pid: d.id, room: d.room, name: d.name, light, gone: gone(P), prn, alert: [light ? 'needs attention' : '', prn ? (prn.late ? 'PRN reassessment overdue' : 'PRN reassessment due') : ''].filter(Boolean).join(', ') }; });
-  const pending = C().patients.filter((d) => !here(d));
-  const due = dueList();
-  return `<main>
-    <div class="st-intro"><h1>Nurses' station</h1>${G.prof.runs.length ? '' : `<p>Your home base between rooms.<span class="long"> Plan who's next, read the phone, ask ${esc(cna().name)} or the doctor for help, and skip ahead when nothing needs you.</span> <b>Tap the blue Next card, or any patient, to walk to their room.</b></p>`}</div>
-    ${cmdBar()}
-    <div class="hall-wrap">${A_.hallway(G.s, doors)}</div>
-    <div class="station">
-      <section class="board" aria-labelledby="bh">
-        <div class="board-h"><h2 id="bh">Your patients</h2>${G.s.prio ? `<button class="btn btn-quiet" data-act="roster" style="font-size:.85rem">Change order</button>` : ''}</div>
-        ${prioList().map(def).map((d) => { const P = G.s.p[d.id], n = prioN(d.id); const v = A().lastVitals(d.id); const flags = G.s.brain.filter((k) => k.startsWith(d.id + ':')).length; return `<div class="pt-row tap ${gone(P) ? 'gone' : ''}" data-act="${gone(P) ? 'away' : 'goto'}" data-pid="${d.id}">
-          <span class="pr-n" aria-label="Your priority ${n || ''}">${n || ''}</span>${pface(d.id)}
-          <div><div class="nm">${d.room} ${esc(d.name)}<small>${ageSex(d)}</small></div><div class="dx">${esc(liveDef(d).dx)}</div>${(() => { if (gone(P)) return ''; const r = nextFor(d.id); return r ? `<div class="pt-next ${r.late && !r.blocked ? 'late' : r.stat ? 'stat' : ''}"><span>${r.late && !r.blocked ? 'Overdue' : r.stat ? 'Now' : r.t > G.s.t ? 'Next, ' + E.clock(r.t) : 'Next'}</span>${esc(r.text)}</div>` : `<div class="pt-next ok"><span>Caught up</span>Nothing due in the next 30 min</div>`; })()}
-          <div class="facts">${legal(d)}${/^Full code/.test(liveDef(d).code) ? '' : `<span class="chip alert">${esc(liveDef(d).code.split(',')[0])}</span>`}${gone(P) ? `<span class="chip">${esc(goneText(P))}</span>` : P.seenAt === null ? '' : `<span class="chip">${lastSeen(P)}</span>`}${gone(P) && P.out ? `<span class="chip af-${P.out.spec.course[P.out.known].st}">${esc(awayShort(P))}</span>` : ''}${P.bell && !gone(P) ? '<span class="chip alert">Call light</span>' : ''}${P.read && !gone(P) ? `<span class="chip read st-${P.read.st}">${esc(stName(P.read.st))}${trend(P)}</span>` : ''}${flags ? (() => { const near = flagsFor(d.id).map((t) => ({ t, k: flagNear(t), m: HHMM.exec(t) })).filter((x) => x.k).sort((a, b) => (a.k === 'past' ? -1 : 1) - (b.k === 'past' ? -1 : 1))[0]; return near ? `<span class="chip pin-${near.k}" title="${esc(near.t)}">Flagged ${near.m[0]}${near.k === 'past' ? ', passed' : ', soon'}</span>` : `<span class="chip">${flags} flagged</span>`; })() : ''}</div></div>
-          <div class="go">${gone(P) ? (() => { const n = F.awayRows(G.s, A(), d, P).filter((r) => !r.done).length; return `<button class="btn ${n ? 'btn-primary' : ''}" data-act="away" data-pid="${d.id}">Follow up${n ? ` (${n})` : ''}</button>`; })() : `<button class="btn btn-primary" data-act="goto" data-pid="${d.id}">Go to ${d.room}</button>`}<button class="btn" data-act="chart" data-pid="${d.id}">${ICON.chart}Chart</button></div>
-        </div>`; }).join('')}
-        ${pending.map((d) => `<div class="pt-row pending tap" data-act="pending" data-pid="${d.id}"><div class="pend-dot" aria-hidden="true"></div><div><div class="nm">${d.room} ${esc(admWord(d))}</div><div class="dx">From ${esc(fromOf(d))}, expected about ${E.clock(d.arrives)}. ${esc(d.reason)}.</div></div></div>`).join('')}
-        <details class="timeline" ${ui.tlOpen ? 'open' : ''}><summary data-act="tl"><b>Everything due</b><span>${due.length ? `${due.length} task${due.length === 1 ? '' : 's'}, by time` : 'Nothing in the next hour'}</span></summary>
-        ${due.length ? dueGroups(due) : '<p class="empty">Nothing due in the next hour.</p>'}</details>
+  const pending = C().patients.filter(d => !here(d)), due = dueList(), nx = nextKnown();
+  const urgent = G.s.inbox.filter(m => m.urgent && !m.read && !(m.floor && !m.done));
+  const goals = RW.goals(G.s, C(), A());
+  const list = prioList().map(def);
+  const open = FL.open(G.s);
+  return `<main class="unit">
+    <header class="st-intro ps-st"><div><span class="unit-tag">${unitS()} · ${E.clock(0)} – ${E.clock(C().length)}</span><h1>Nurses' station</h1></div>${roundsProgress()}</header>
+    ${urgent.length ? `<section class="priority-mail" aria-label="Urgent messages">${urgent.map(msgHTML).join('')}</section>` : ''}
+    ${open.length > 1 ? `<div class="other-calls">${open.slice(1).map(x => `<button class="btn" data-act="floor" data-id="${x.id}">${esc(FL.view(G.s,C(),x.id).title)} · ${Math.max(0,x.exp-G.s.t)} min left</button>`).join('')}</div>` : ''}
+    <div class="station rounds">
+      <section class="assignments" aria-labelledby="bh">
+        <div class="round-heading"><h2 id="bh">${list.some(d => G.s.p[d.id].seenAt != null || gone(G.s.p[d.id])) ? 'Your patients' : 'Who will you see first?'}</h2>
+          <button class="btn btn-quiet" data-act="roster" aria-label="Review order, flags and charts">Review order</button></div>
+        <div class="visit-grid">${list.map(patientCard).join('')}
+          ${pending.map(d => `<button class="arrival" data-act="pending" data-pid="${d.id}"><b>${esc(d.room)} · ${esc(admWord(d))}</b>From ${esc(fromOf(d))} around ${E.clock(d.arrives)}</button>`).join('')}
+        </div>
+        <details class="timeline" ${ui.tlOpen ? 'open' : ''}><summary data-act="tl"><b>Task timeline</b><span>${due.length ? `${due.length} scheduled` : 'No upcoming tasks'}</span></summary>
+          ${due.length ? dueGroups(due) : '<p class="empty">No scheduled tasks in view.</p>'}</details>
       </section>
-      <aside class="side">
-        ${(() => { const g = RW.goals(G.s, C(), A()), dn = g.filter((x) => x.st === 'done').length; return `<details class="goals-fold" ${ui.goalsOpen ? 'open' : ''}><summary data-act="goals-t"><b>Shift goals</b><span>${dn} of ${g.length} done</span></summary>${goalsHTML(g)}</details>`; })()}
-        ${phone(8)}
+      <aside class="shift-desk" aria-label="Shift tools">
+        ${cmdBar()}
+        ${phone(1)}
         <div class="tools">
-          ${(() => { const n = aideSuggest().length; return `<button class="btn ${n ? 'has-sug' : ''}" data-act="delegate"><b>${cnaAway() ? esc(cna().name) : `Ask ${esc(cna().name)}`}</b><small>${cnaAway() ? esc(cnaAway()) : n ? `${n} thing${n === 1 ? '' : 's'} ${esc(cna().name)} can take now` : `Delegate to the ${esc(/^[A-Z]{2,}/.test(cna().role) ? cna().role : cna().role.toLowerCase())}`}</small></button>`; })()}
-          <button class="btn" data-act="callpick"><b>Call ${esc(prov().name)}</b><small>${prov().role ? esc(prov().role) + ", " : ""}SBAR, 6 min</small></button>
+          <button class="btn" data-act="callpick"><b>Call ${esc(prov().name)}</b><small>SBAR · 6 min</small></button>
+          <button class="btn skip" data-act="skip">${ICON.ff}<span><b>Skip ahead</b><small>${nx ? `Up to ${E.clock(Math.min(nx.t,G.s.t+30))}` : 'Up to 30 min'}</small></span></button>
           ${G.s.t >= C().length - 60 ? (() => { const L = pts().filter((x) => !gone(G.s.p[x.id])), n = L.filter((x) => G.s.report && G.s.report[x.id]).length; if (!L.length) return ''; return `<button class="btn ${n < L.length ? 'btn-primary' : ''}" data-act="report" style="grid-column:1/-1"><b>${n < L.length ? `Give report to ${esc(oncoming().name)}` : `Report given to ${esc(oncoming().name)}`}</b><small>${n} of ${L.length} patients · 2 min each</small></button>`; })() : ''}
           ${G.s.t >= C().length - 30 ? `<button class="btn ${pts().filter((x) => !gone(G.s.p[x.id])).every((x) => G.s.report && G.s.report[x.id]) ? 'btn-primary' : ''}" data-act="endask" style="grid-column:1/-1"><b>End shift</b><small>Handoff at ${E.clock(C().length)}</small></button>` : ''}
         </div>
+        <details class="goals-fold" ${ui.goalsOpen ? 'open' : ''}><summary data-act="goals-t"><b>Shift goals</b><span>${goals.filter(x=>x.st==='done').length} of ${goals.length} done</span></summary>${goalsHTML(goals)}</details>
       </aside>
     </div></main>`;
 }
@@ -259,12 +310,14 @@ export function msgHTML(m) {
     <p class="tx">${esc(m.text)}</p>
     ${m.replies && !m.done ? `<div class="rep">${m.replies.map((r, i) => `<button class="btn" data-act="reply" data-m="${m.id}" data-i="${i}">${esc(r.label)}</button>`).join('')}</div>` : m.pid && def(m.pid) && here(def(m.pid)) && !(ui.view === 'room' && G.s.loc === m.pid) ? `<span class="msg-go" aria-hidden="true">${gone(G.s.p[m.pid]) ? 'Follow up on' : 'Go to'} ${esc(def(m.pid).room)} ›</span>` : ''}</div></div>`;
 }
-export function phone(n) {
-  const list = G.s.inbox.slice(0, n);
-  const urgent = G.s.inbox.filter((m) => !m.read && m.urgent).length;
-  return `<section class="phone ${urgent ? 'ringing' : ''}" aria-labelledby="ph"><div class="phone-h"><b id="ph">Unit phone</b><span style="font-size:.8rem">${urgent ? `<b class="ph-urg">${urgent} urgent</b> · ` : ''}${G.s.inbox.filter((m) => !m.read).length} unread</span></div>
-    <div class="msgs">${list.length ? list.map(msgHTML).join('') : '<p class="empty">Quiet so far.</p>'}</div>
-    ${G.s.inbox.length > n ? `<div style="padding:.4rem;border-top:1px solid var(--line)"><button class="btn btn-quiet" data-act="inbox" style="width:100%">All ${G.s.inbox.length} messages</button></div>` : ''}</section>`;
+// Keep the latest actionable message in view. Urgent messages and open floor
+// calls already have dedicated space above the assignments.
+function phone(n) {
+  const list = G.s.inbox.filter(m => !(m.urgent && !m.read) && !(m.floor && !m.done) && (!m.read || (m.replies && !m.done)));
+  if (!list.length) return '';
+  const replies = list.filter(m => m.replies && !m.done);
+  return `<section class="phone"><div class="phone-h"><b>Unit phone</b>${list.length > n ? `<button data-act="inbox">View inbox</button>` : ''}</div>
+    ${(replies.length ? replies : list).slice(0,n).map(msgHTML).join('')}</section>`;
 }
 
 /* ------------ follow-up: patients who left the unit are still yours to close out ------------ */
