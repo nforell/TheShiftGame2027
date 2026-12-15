@@ -23,3 +23,12 @@ body{background:#101c21;--navy:#a6dcc9}
 .top{background:#101c21f5}
 .hero,.play{border-radius:9px}
 .play .bust{background:var(--bedside) center/cover}
+body{background:#f4f8fa;color:#143347;--navy:#075f62;--navy-ink:white}
+.top{background:#f4f8faf5}
+.mark,.beta{color:#143347}
+.hero{color:white;background-image:linear-gradient(90deg,#103450f5,#153d5ed9 29%,transparent 58%),var(--ward);border-radius:20px}
+.hero .eyebrow,.hero .sig{color:#ffe7ac}
+.hero .btn{background:#ffda8b;color:#143347;border-color:transparent}
+.sample>div:first-child p{color:#405d6c}
+.play .bust{background-position:12% center}
+@media(max-width:780px){.hero{background-image:linear-gradient(0deg,#123b54 45%,transparent 78%),var(--ward)}}

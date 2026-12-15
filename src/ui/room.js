@@ -1,4 +1,5 @@
 /* The Shift — UI: The patient's room: the task timeline, assessment, care, meds, talking, delegation, critical moments and consequence cards. */
+import { examMap } from './bedside.js';
 import { aideSuggest } from './core.js';
 import { A, A_, C, CJ, E, F, FX, G, ICON, R, STY, abn, ageSex, clip, cna, cnaAway, def, esc, fT, face, faceOf, gone, goneText, here, lcFirst, legal, liveDef, medDose, norm, pface, prov, rigV, staff, sysL, ui, who } from './ctx.js';
 import { goData, nextFor, nowRows, prioN, stuckTip } from './floor.js';
@@ -175,7 +176,7 @@ export function paneAssess(d, P) {
   };
   const lead = SYS.filter((x) => x[0] === 'vitals' || x[0] === 'full'), foc = SYS.filter((x) => x[0] !== 'vitals' && x[0] !== 'full');
   const used = foc.filter((x) => P.assessAt[x[0]] !== undefined && P.assessAt[x[0]] !== null).length, open = ui.focOpen === undefined ? used > 0 : ui.focOpen;
-  return `<ul class="fs">${lead.map(row).join('')}</ul><details class="fs-fold" ${open ? 'open' : ''}><summary data-act="foc-t"><b>Focused assessment</b><span>${used ? `${used} of ${foc.length} done` : 'One system at a time'}</span></summary><ul class="fs">${foc.map(row).join('')}</ul></details>`;
+  return `<ul class="fs">${lead.map(row).join('')}</ul>${examMap(d,P,SYS)}<details class="fs-fold" ${open ? 'open' : ''}><summary data-act="foc-t"><b>All focused checks</b><span>${used ? `${used} of ${foc.length} done` : 'One system at a time'}</span></summary><ul class="fs">${foc.map(row).join('')}</ul></details>`;
 }
 export const RISKY = /restrain|seclu|stop the (insulin|pca)|stop the infusion|straight cath|massage|search his room|1:1|pause the insulin|release/i;
 export const ROUND = { ld: ['Labor round', 'Strip through a few contractions, position, comfort, ice chips, partner'], med: ['Hourly round', 'Pain, position, bathroom, things in reach'], psych: ['Check-in round', 'Face to face, room safety scan, needs'], peds: ['Hourly round', 'Comfort, IV site, rails, parent needs'], ob: ['Hourly round', 'Fundus, pad, pain, bathroom, baby on their back'], ed: ['Hourly round', 'Pain, what they\'re waiting on, things in reach'] };

@@ -56,7 +56,7 @@ export function vHome() {
       ${document.getElementById('ambient-coffee')?.innerHTML || ''}
       <div class="kicker">Nursing simulator</div>
       <h1 id="round-title">${saved ? 'Shift in progress' : 'Quick round'}</h1>
-      <p>${saved ? `${esc(saved.title)} · ${hhmm(saved, g.t)}` : 'Five patients. Three minutes. <br>What will you do first?'}</p>
+      <p>${saved ? `${esc(saved.title)} · ${hhmm(saved, g.t)}` : 'Five calls in three minutes.<br>Who needs you first?'}</p>
       <div class="launch">
         ${saved ? '<button class="btn btn-primary" data-act="resume">Resume shift</button>' : ''}
         ${DS ? `<button class="btn h2-play ${saved ? '' : 'btn-primary'}" data-act="dr-start" data-k="mix"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 2v16l14-8z"/></svg>${saved ? 'Quick round' : DS.today ? 'Play again' : 'Play round'}</button>` : ''}

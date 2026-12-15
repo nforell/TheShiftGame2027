@@ -141,7 +141,15 @@
     'dr-quit'() { X.TEL.track('drill_quit', { kind: X.ui.dr && X.ui.dr.kind, at: X.ui.dr && X.ui.dr.i }); X.ui.dr = null; X.ui.view = 'home'; X.render(true); },
     'dr-again'() { start(X.ui.dr ? X.ui.dr.kind : 'mix'); X.render(true); },
     'dr-retry'() { const r = X.ui.dr; if (!r) return; const miss = r.res.filter((x) => !x.ok); X.TEL.track('drill_retry', { kind: r.kind, n: miss.length }); start(r.kind, miss); X.render(true); },
-    'dr-next'() { next(); X.render(true); },
+    'dr-next'(el) {
+      const r = X.ui.dr;
+      if (!r || r.done || !r.res[r.i]) return;
+      // Reorder only the remaining deck. No lost cases or extra points.
+      const j = Number(el?.dataset?.jump);
+      if (Number.isInteger(j) && j > r.i+1 && j < r.deck.length)
+        r.deck.splice(r.i+1, 0, r.deck.splice(j,1)[0]);
+      next(); X.render(true);
+    },
     'dr-check'(el) {   // Med Pass, step 1: what do you check?
       const st = X.ui.dr.c, k = cur(); if (st.stage !== 'check') return;
       st.check = +el.dataset.i; st.stage = 'decide'; scoreStep(!!k.check[st.check].ok); X.render();
@@ -187,15 +195,28 @@
       <span class="dr-combo ${r.combo >= 2 ? 'hot' : ''} ${r.pop ? 'pop' : ''}" aria-live="polite">${X.ICON.flame}<b>${r.combo}</b><span class="sr"> in a row</span></span>
     </header>`;
   }
+  function nextCall(r) {
+    const i = r.i + 1;
+    const first = r.deck[i];
+    const alt = first && r.deck.findIndex((x,j) => j>i && x.kind !== first.kind);
+    if (!first || alt < 0)
+      return `<button class="btn btn-primary btn-go dr-next" data-act="dr-next">${first ? 'Next · '+E(KINDS[first.kind].name) : 'See your round'} →</button>`;
+    const choice = j => {
+      const entry = r.deck[j], k = card(entry.kind,entry.id);
+      return `<button class="btn k-${KINDS[entry.kind].color} ${j===i?'dr-next':''}" data-act="dr-next" data-jump="${j}">
+        <span><small>${E(KINDS[entry.kind].name)}</small><b>${E(k.p?.n || k.where)}</b></span><span aria-hidden="true">→</span></button>`;
+    };
+    return `<div class="next-call"><b>Which call will you take next?</b><div>${choice(i)}${choice(alt)}</div></div>`;
+  }
   function verdict(ok, why, pearl, extra) {
-    const r = X.ui.dr, last = r.i >= r.deck.length - 1;
+    const r = X.ui.dr;
     return `<footer class="dr-foot ${ok ? 'ok' : 'no'}" role="status">
       <div class="dr-vd"><span class="dr-vi" aria-hidden="true">${ok ? X.ICON.tick : '<svg class="tick" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5"/><path d="M8 8l8 8M16 8l-8 8"/></svg>'}</span><b>${E(ok ? RIGHT[r.vi % RIGHT.length] : WRONG[r.vi % WRONG.length])}</b></div>
       ${extra && extra.html ? extra.html : ''}
       ${extra && extra.not ? `<p class="dr-not"><b>Why not "${E(extra.not.t)}"?</b> ${E(extra.not.w)}</p>` : ''}
       ${why ? `<p class="dr-why">${E(why)}</p>` : ''}
       ${pearl ? `<p class="dr-pearl"><b>Remember</b>${E(pearl)}</p>` : ''}
-      <button class="btn btn-primary btn-go dr-next" data-act="dr-next">${last ? 'See your round' : 'Next'} <span aria-hidden="true">→</span></button>
+      ${nextCall(r)}
     </footer>`;
   }
   // Adults read like a chart (58M). Children get their age in words, so "2M" is never mistaken for two months.
@@ -234,9 +255,11 @@
       ${chip('first')}
       <p class="dr-where">${E(k.where)}</p>
       <h3 class="dr-q big">${E(k.q)}</h3>
+      <div class="priority-floor" data-field>
+      ${done ? '' : `<div class="dispatch-pin"><span class="handle" data-handle aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="3"/></svg></span>Drag your pin or tap a patient.</div>`}
       <div class="dr-four">${st.po.map((i, n) => { const x = k.pts[i], key = face(`dr-${k.id}-${i}`, x.p), cls = done ? (x.ok ? 'right' : i === st.pick ? 'wrong' : 'dim') : '';
-        return `<button class="dr-pt tn-${(n + k.id.length) % 5} ${cls}" style="--n:${n}" data-act="dr-pick" data-i="${i}" ${done ? 'aria-disabled="true" tabindex="-1"' : ''}><kbd>${n + 1}</kbd>${X.R.bust(key, done && x.ok && !ok ? { pain: 6, anxious: .6, pale: .4 } : null, 'dr-pface')}<span class="dr-pt-t"><b>${who(x.p)}</b><span>${E(x.line)}</span></span></button>`; }).join('')}</div>
-    </main>${done ? verdict(ok, k.why, k.pearl, notOf(k.pts[st.pick] && { t: k.pts[st.pick].p.n, w: k.pts[st.pick].w, ok: k.pts[st.pick].ok })) : ''}`;
+        return `<button ${done?'':'data-drop'} class="dr-pt tn-${(n + k.id.length) % 5} ${cls}" style="--n:${n}" data-act="dr-pick" data-i="${i}" ${done ? 'aria-disabled="true" tabindex="-1"' : ''}><kbd>${n + 1}</kbd>${X.R.bust(key, done && x.ok && !ok ? { pain: 6, anxious: .6, pale: .4 } : null, 'dr-pface')}<span class="dr-pt-t"><b>${who(x.p)}</b><span>${E(x.line)}</span></span></button>`; }).join('')}</div>
+    </div></main>${done ? verdict(ok, k.why, k.pearl, notOf(k.pts[st.pick] && { t: k.pts[st.pick].p.n, w: k.pts[st.pick].w, ok: k.pts[st.pick].ok })) : ''}`;
   }
 
   function vSbar(k, st) {
@@ -342,7 +365,7 @@
   /* Number keys pick an option; Enter goes on. */
   function key(e) {
     const r = X.ui.dr; if (!r || X.ui.view !== 'drill' || X.ui.ov) return false;
-    if (e.key === 'Enter' || e.key === ' ') { const n = document.querySelector('.dr-next, .dr-miss .btn-primary'); if (n && document.activeElement !== n) { e.preventDefault(); n.click(); return true; } return false; }
+    if (e.key === 'Enter' || e.key === ' ') { if (document.activeElement?.matches('[data-act="dr-next"]')) return false; const n = document.querySelector('.dr-next, .dr-miss .btn-primary'); if (n && document.activeElement !== n) { e.preventDefault(); n.click(); return true; } return false; }
     if (/^[1-4]$/.test(e.key)) { const b = [...document.querySelectorAll('.dr-opts .dr-opt:not([aria-disabled]), .dr-four .dr-pt:not([aria-disabled])')].find((x) => (x.querySelector('kbd') || {}).textContent === e.key); if (b) { e.preventDefault(); b.click(); return true; } }
     if (e.key === 'Escape') { H['dr-quit'](); return true; }
     return false;

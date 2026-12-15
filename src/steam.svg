@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1984 794" preserveAspectRatio="none" class="coffee" aria-hidden="true">
-  <g fill="none" stroke="#f8ecce" stroke-linecap="round">
+  <g transform="translate(58 -66)" fill="none" stroke="#f8ecce" stroke-linecap="round">
     <path stroke-width="4" d="M782 551c-40-38 38-45 0-81s18-55-5-79"/>
     <path stroke-width="2" d="M793 548c36-38-34-50 6-87s-9-48 0-72"/>
     <path stroke-width="6" d="M791 552c-15-37 23-39-5-77s31-44 6-85"/>

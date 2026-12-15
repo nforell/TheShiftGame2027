@@ -15,6 +15,10 @@ The deployed site (Vercel, serving `dist/`) has a beta landing page at `/` (sour
 
 [Mobile menu](docs/previews/mobile.jpg) · [Nurses’ station](docs/previews/station.jpg) · [Mobile station](docs/previews/station-mobile.jpg) · [Bedside](docs/previews/room.jpg) · [Bedside motion preview](docs/previews/bedside.mp4)
 
+In Who’s First, drag the pin onto a patient or select them directly. When a mixed round has more than one skill left, [pick the next call](docs/previews/calls.jpg). The order changes and every case still counts.
+
+In a full shift, go to a room and open Assess. Drag the lens to a [body area](docs/previews/assessment.jpg) or select its label. Previewing is free. Confirming advances the clock and records the assessment. Run `python tests/interaction.py` to check mouse, touch and keyboard input.
+
 Menu, shift and drill styles are in `src/ward.css`. The landing page uses `src/landing.css`. The build embeds original AI-generated WebP illustrations from `src/art/` and two licensed font files from `tests/fonts/`. The skill sprite runs left to right in two rows. The ward sprite runs from day to evening to night, selected using simulated time. Clinical signals use the existing state and scoring logic.
 
 The illustrated menu uses a still painting with light and steam layers. The game renders patients and staff as articulated SVGs in `src/rig.js`. The selected shift shows live portraits while inactive cards use cached stills. Room motion and lighting are in `src/art.js` and `src/ambient.css`. Run `python tests/ward_motion.py` after building to check the character transforms and reduced motion behavior.

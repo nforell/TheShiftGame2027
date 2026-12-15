@@ -1,4 +1,5 @@
 /* The Shift — UI: Actions: every data-act handler, taps, holds, keys, drag to reorder, and boot. */
+import { installDrag, previewExam } from './bedside.js';
 import { applySettings, closeOrient, endShift, firstTimer, frameMon, gain, logHere, markSeen, openOrient, resume, save, seen, spend, startNew } from './core.js';
 import { A, C, CASES, CL, DR, E, F, FL, FX, G, GAMEVIEW, NG, OR, ORK, PACK, R, RW, S, STY, TEL, TERMS, TERMS_FREE, admWord, cna, cnaAway, def, esc, fT, fromOf, gone, here, inGame, lcFirst, locked, o2txt, orLoad, orSave, prov, pts, staff, sysL, termsOk, ui } from './ctx.js';
 import { ngnList, ngnStart } from './debrief.js';
@@ -200,6 +201,7 @@ export const handlers = {
     // On a phone the panel sits below the scene: bring the chosen tab's content into view.
     const pn = document.querySelector('.pane'); if (pn && innerWidth <= 760) { const y = pn.getBoundingClientRect().top; if (y > innerHeight * .55 || y < pinned()) window.scrollTo({ top: scrollY + y - pinned(), behavior: reduced() ? 'auto' : 'smooth' }); }
   },
+  examine(el) { previewExam(el, SYS); },
   assess(el) { doAssess(el.dataset.sys); if (!G.s.ended) render(); },
   'nh-assess'(el) { ui.dock = 'assess'; doAssess(el.dataset.sys); if (!G.s.ended) render(); },
   int(el) { const d = def(G.s.loc), P = G.s.p[d.id], x = d.interventions.find((i) => i.id === el.dataset.id); if (x.form) { ui.doc = { pid: d.id, id: x.id, a: {} }; ui.ov = 'doc'; TEL.track('doc_open', { case: G.s.caseId, doc: x.id }); return render(); } doAct(x.label, x.cost, (Ax) => { const k0 = G.s.judg.length; const t = x.run(G.s, P, Ax); F.recordErrors(G.s, Ax, d, `${lcFirst(x.label)} at ${E.clock(G.s.t)}`, k0, false, fbNow()); logHere(d.id, t || x.label, 'find'); G.s.log[G.s.log.length - 1].label = x.label; return t; }); if (!G.s.ended) render(); },
@@ -732,6 +734,7 @@ export function boot() {
   CASES.forEach((id) => { const k = E.caseMeta(id); if (!k) return; k.patients.forEach((p) => R.define(p.id, p.look)); Object.entries(k.staff).forEach(([key, v]) => { if (v.look) R.define(key, v.look); }); });
   // When a shift's script arrives: the merged staff and its patient stories.
   E.onCaseLoad((k) => { const m = E.caseMeta(k.id); if (m && m !== k) Object.keys(m.staff).forEach((key) => { if (!k.staff[key]) k.staff[key] = m.staff[key]; }); if (STY) STY.install(k); });
+  installDrag();
   document.addEventListener('click', onClick);
   document.addEventListener('pointerdown', startHold); document.addEventListener('pointermove', moveHold);
   document.addEventListener('pointerdown', sortDown); document.addEventListener('pointermove', sortMove);
