@@ -56,7 +56,7 @@
           { t: `Barrel chest.`, ok: false },
           { t: `Ate about half of lunch.`, ok: false },
         ],
-        why: `In a CO₂ retainer, too much oxygen blunts the drive to breathe and CO₂ climbs. A saturation above her target, new sleepiness and a big oxygen increase add up to CO₂ narcosis. Pursed lips and a barrel chest are her baseline.` },
+        why: `In a patient at risk of hypercapnic respiratory failure, excess oxygen can worsen V/Q mismatch and increase CO₂ through the Haldane effect. A saturation above her target, new sleepiness and a big oxygen increase add up to CO₂ narcosis. Pursed lips and a barrel chest are her baseline.` },
       { id: 'ms2-mat', type: 'matrix', step: 'solve',
         stem: `A 24-year-old with suspected appendicitis is going to the OR tonight. Allergy band: penicillin (anaphylaxis). Pain 8/10, RR 16. Urine hCG sent, not yet resulted.`,
         q: `For each order or task, indicate whether the nurse should carry it out or clarify first.`,

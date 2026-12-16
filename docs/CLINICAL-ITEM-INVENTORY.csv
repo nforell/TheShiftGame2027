@@ -1,0 +1,500 @@
+pack,item_id,content_hash,title,validation_status
+"Drills: Med Pass, part 1 of 2",drill:mp-metoprolol,ab3896e1a9,"Metoprolol tartrate 25 mg PO: Samuel Ortiz, 71",Requires individual clinical validation
+"Drills: Med Pass, part 1 of 2",drill:mp-digoxin,221bdf1b39,"Digoxin 0.125 mg PO: Ruth Abernathy, 84",Requires individual clinical validation
+"Drills: Med Pass, part 1 of 2",drill:mp-furosemide-k,e1dfbcbe68,"Furosemide 40 mg IV: Gloria Vance, 66",Requires individual clinical validation
+"Drills: Med Pass, part 1 of 2",drill:mp-lispro-low,f11f3da474,"Insulin lispro 6 units SubQ: Grace Okafor, 46",Requires individual clinical validation
+"Drills: Med Pass, part 1 of 2",drill:mp-warfarin,b0c51309a5,"Warfarin 5 mg PO: Henry Ballard, 77",Requires individual clinical validation
+"Drills: Med Pass, part 1 of 2",drill:mp-enox-hit,5fcf8d7639,"Enoxaparin 40 mg SubQ: Darnell Price, 59",Requires individual clinical validation
+"Drills: Med Pass, part 1 of 2",drill:mp-ace-angio,7e99c5a10e,"Lisinopril 10 mg PO: Leticia Moore, 54",Requires individual clinical validation
+"Drills: Med Pass, part 1 of 2",drill:mp-morphine-sed,fe7e8401bf,"Morphine 4 mg IV, as needed: Marcus Bell, 58",Requires individual clinical validation
+"Drills: Med Pass, part 1 of 2",drill:mp-kcl,b21f4c8662,"Potassium chloride 10 mEq IV: Imani Shaw, 38",Requires individual clinical validation
+"Drills: Med Pass, part 1 of 2",drill:mp-lithium,39712d2183,"Lithium carbonate 300 mg PO: Daniel Kim, 33",Requires individual clinical validation
+"Drills: Med Pass, part 1 of 2",drill:mp-clozapine,2f4812229b,"Clozapine 100 mg PO: Theo Grant, 41",Requires individual clinical validation
+"Drills: Med Pass, part 1 of 2",drill:mp-levo,33816037fb,"Levothyroxine 75 mcg PO: Priya Raman, 62",Requires individual clinical validation
+"Drills: Med Pass, part 1 of 2",drill:mp-apap-max,4c900707f9,"Acetaminophen 1,000 mg PO, scheduled: Frank Delgado, 68",Requires individual clinical validation
+"Drills: Med Pass, part 1 of 2",drill:mp-pcn,b29286e86e,"Amoxicillin 500 mg PO: Olivia Hart, 29",Requires individual clinical validation
+"Drills: Med Pass, part 1 of 2",drill:mp-two-ids,1416ad2cfa,"Oxycodone 5 mg PO: Kenneth Lee, 66",Requires individual clinical validation
+"Drills: Med Pass, part 1 of 2",drill:mp-spiro,3db0c84cdf,"Spironolactone 25 mg PO: Mae Collins, 73",Requires individual clinical validation
+"Drills: Med Pass, part 1 of 2",drill:mp-nitro-pde5,6d4984df6f,"Nitroglycerin 0.4 mg SL: Walter Ames, 63",Requires individual clinical validation
+"Drills: Med Pass, part 1 of 2",drill:mp-glargine,3abf2b35d8,"Insulin glargine 20 units SubQ: Rafael Soto, 50",Requires individual clinical validation
+"Drills: Med Pass, part 1 of 2",drill:mp-lasix-give,0468548608,"Furosemide 40 mg PO: Beatrice Lowell, 79",Requires individual clinical validation
+"Drills: Med Pass, part 1 of 2",drill:mp-peds-apap,5e8eb957d8,"Acetaminophen 15 mg/kg PO (160 mg/5 mL): Leo Ferris, 20 mos",Requires individual clinical validation
+"Drills: Med Pass, part 1 of 2",drill:mp-heparin-xa,16c5bb64f9,"Heparin infusion, continue current rate: Helen Brandt, 69",Requires individual clinical validation
+"Drills: Med Pass, part 1 of 2",drill:mp-lispro-npo,18978832d3,"Insulin lispro 8 units SubQ, with breakfast: Arturo Medina, 61",Requires individual clinical validation
+"Drills: Med Pass, part 1 of 2",drill:mp-dilt-push,e98fb46d25,"Diltiazem 10 mg IV push: Carol Pierce, 74",Requires individual clinical validation
+"Drills: Med Pass, part 1 of 2",drill:mp-oxy-er,bc07ff86a4,"Oxycodone ER 10 mg PO: Walter Grimes, 80",Requires individual clinical validation
+"Drills: Med Pass, part 1 of 2",drill:mp-tramadol-ss,2e97ce8775,"Tramadol 50 mg PO, as needed: Diane Kowalski, 52",Requires individual clinical validation
+"Drills: Med Pass, part 2 of 2",drill:mp-haldol-qtc,7cd5bc7a3e,"Haloperidol 2 mg IV, as needed: Peter Lam, 67",Requires individual clinical validation
+"Drills: Med Pass, part 2 of 2",drill:mp-mag-tox,ece3f9fe0d,"Magnesium sulfate 2 g/hour IV, continue: Keisha Monroe, 27",Requires individual clinical validation
+"Drills: Med Pass, part 2 of 2",drill:mp-pit-up,da3980ee11,"Oxytocin: increase by 2 milliunits/min per protocol: Sofia Ramirez, 30",Requires individual clinical validation
+"Drills: Med Pass, part 2 of 2",drill:mp-gent-cr,782fca9c03,"Gentamicin IV, scheduled: Ray Holloway, 72",Requires individual clinical validation
+"Drills: Med Pass, part 2 of 2",drill:mp-alendronate,7e48c76770,"Alendronate 70 mg PO, weekly: June Whitaker, 77",Requires individual clinical validation
+"Drills: Med Pass, part 2 of 2",drill:mp-vanco-rate,0ef67e8ba7,"Vancomycin 1.5 g IV, infusing: Marcus Webb, 45",Requires individual clinical validation
+"Drills: Med Pass, part 2 of 2",drill:mp-blood-abo,186bb5d09c,"1 unit packed red blood cells: Esther Nwosu, 63",Requires individual clinical validation
+"Drills: Med Pass, part 2 of 2",drill:mp-dka-k,3dcefd1558,"Regular insulin infusion, start per DKA protocol: Tyler Brooks, 22",Requires individual clinical validation
+"Drills: Med Pass, part 2 of 2",drill:mp-peds-ibu,c89b7ca7db,"Ibuprofen 10 mg/kg PO: Mila Torres, 2",Requires individual clinical validation
+"Drills: Med Pass, part 2 of 2",drill:mp-olz-benzo,23f6c612ad,"Olanzapine 10 mg IM, as needed: Andre Tillman, 39",Requires individual clinical validation
+"Drills: Med Pass, part 2 of 2",drill:mp-dystonia,0132ddb550,"Haloperidol 5 mg PO, scheduled: Jordan Ellis, 19",Requires individual clinical validation
+"Drills: Med Pass, part 2 of 2",drill:mp-ciwa-low,cc9d1da498,"Lorazepam 1 mg PO, as needed for CIWA 10 or more: Dale Hutchins, 48",Requires individual clinical validation
+"Drills: Med Pass, part 2 of 2",drill:mp-enox-epi,df91f77e53,"Enoxaparin 40 mg SubQ: Nancy Ferguson, 68",Requires individual clinical validation
+"Drills: Med Pass, part 2 of 2",drill:mp-kcl-po,385caf3163,"Potassium chloride 20 mEq PO: Lorraine Biggs, 58",Requires individual clinical validation
+"Drills: Med Pass, part 2 of 2",drill:mp-ng-check,9dd507c851,"Medications through the NG tube: Gerald Fox, 76",Requires individual clinical validation
+"Drills: Med Pass, part 2 of 2",drill:mp-h-digoxin-k,e933db824b,"Digoxin 0.125 mg PO: Harold Banks, 78 · NCLEX level",Requires individual clinical validation
+"Drills: Med Pass, part 2 of 2",drill:mp-h-lisinopril-give,d0b532f2db,"Lisinopril 10 mg PO (hold for SBP under 100): Maria Santos, 64 · NCLEX level",Requires individual clinical validation
+"Drills: Med Pass, part 2 of 2",drill:mp-h-enox-plt,f7e96ab423,"Enoxaparin 40 mg SubQ: Owen Price, 70 · NCLEX level",Requires individual clinical validation
+"Drills: Med Pass, part 2 of 2",drill:mp-h-oxy-poss2,316c523ea2,"Oxycodone 5 mg PO, every 4 hours as needed: Darius King, 47 · NCLEX level",Requires individual clinical validation
+"Drills: Med Pass, part 2 of 2",drill:mp-h-levo-hr,ce3e8d6aee,"Levothyroxine 150 mcg PO: Linda Park, 58 · NCLEX level",Requires individual clinical validation
+"Drills: Med Pass, part 2 of 2",drill:mp-h-ssri-teen,13e9a68f1d,"Sertraline 50 mg PO: Emma Walsh, 16 · NCLEX level",Requires individual clinical validation
+"Drills: Med Pass, part 2 of 2",drill:mp-h-warfarin-low,2d48cc369e,"Warfarin 5 mg PO: George Hill, 74 · NCLEX level",Requires individual clinical validation
+"Drills: Med Pass, part 2 of 2",drill:mp-h-iron-antacid,b5c116232c,"Ferrous sulfate 325 mg PO: Grace Lin, 39 · NCLEX level",Requires individual clinical validation
+"Drills: Med Pass, part 2 of 2",drill:mp-h-lithium-give,5c682bfb9b,"Lithium carbonate 300 mg PO: Sam Ortega, 29 · NCLEX level",Requires individual clinical validation
+"Drills: Med Pass, part 2 of 2",drill:mp-h-furosemide-give,24f5a1b345,"Furosemide 40 mg IV: Betty Clarke, 81 · NCLEX level",Requires individual clinical validation
+"Drills: Who's First, part 1 of 2",drill:wf-sepsis,febf846f0b,"Med-surg, 07:30",Requires individual clinical validation
+"Drills: Who's First, part 1 of 2",drill:wf-pe,72926aa559,"Ortho, 10:00",Requires individual clinical validation
+"Drills: Who's First, part 1 of 2",drill:wf-psych-calm,c3434851b1,"Adult psych, 09:00",Requires individual clinical validation
+"Drills: Who's First, part 1 of 2",drill:wf-croup,d4379fdd61,"Pediatrics, 14:00",Requires individual clinical validation
+"Drills: Who's First, part 1 of 2",drill:wf-pph,39d4ae8e40,"Mother-baby, 11:00",Requires individual clinical validation
+"Drills: Who's First, part 1 of 2",drill:wf-k,c2b323dab6,"Lab results, 06:00",Requires individual clinical validation
+"Drills: Who's First, part 1 of 2",drill:wf-stroke,ccde0b0f71,"Med-surg, 15:10",Requires individual clinical validation
+"Drills: Who's First, part 1 of 2",drill:wf-thyroid,40c7eae0f3,"Surgical, 13:00",Requires individual clinical validation
+"Drills: Who's First, part 1 of 2",drill:wf-heparin-bleed,bd31e1d4b8,"Telemetry, 02:00",Requires individual clinical validation
+"Drills: Who's First, part 1 of 2",drill:wf-rp-bleed,aad28fa82f,"Step-down, 18:00",Requires individual clinical validation
+"Drills: Who's First, part 1 of 2",drill:wf-dts,095e229a64,"Med-surg, 22:00",Requires individual clinical validation
+"Drills: Who's First, part 1 of 2",drill:wf-neutro,c28dddd323,"Oncology, 16:00",Requires individual clinical validation
+"Drills: Who's First, part 1 of 2",drill:wf-ed-chest,6dbabaf550,"ED triage, 13:00",Requires individual clinical validation
+"Drills: Who's First, part 1 of 2",drill:wf-ectopic,d6d7156beb,"ED, 21:00",Requires individual clinical validation
+"Drills: Who's First, part 1 of 2",drill:wf-cord,2b054302d7,"Labor and delivery, 03:00",Requires individual clinical validation
+"Drills: Who's First, part 1 of 2",drill:wf-vent,153c08d97f,"ICU, 10:00",Requires individual clinical validation
+"Drills: Who's First, part 1 of 2",drill:wf-nms,56b01e2deb,"Adult psych, 14:00",Requires individual clinical validation
+"Drills: Who's First, part 1 of 2",drill:wf-peds-edema,d7a87ea6ed,"Pediatrics, 23:00",Requires individual clinical validation
+"Drills: Who's First, part 2 of 2",drill:wf-hypo,83c71ee5ac,"Med-surg, 11:30",Requires individual clinical validation
+"Drills: Who's First, part 2 of 2",drill:wf-compartment,9113a09a1d,"Ortho, 02:00",Requires individual clinical validation
+"Drills: Who's First, part 2 of 2",drill:wf-burn-airway,9479de859a,"ED, 19:00",Requires individual clinical validation
+"Drills: Who's First, part 2 of 2",drill:wf-dysreflexia,c0a7162fd7,"Rehab, 16:00",Requires individual clinical validation
+"Drills: Who's First, part 2 of 2",drill:wf-icp,093cdeecbb,"Neuro, 05:00",Requires individual clinical validation
+"Drills: Who's First, part 2 of 2",drill:wf-tension,8e61bfc49a,"Surgical, 15:00",Requires individual clinical validation
+"Drills: Who's First, part 2 of 2",drill:wf-transfusion,797587b195,"Oncology, 09:20",Requires individual clinical validation
+"Drills: Who's First, part 2 of 2",drill:wf-acs-sickle,061cb39d89,"Pediatrics, 12:00",Requires individual clinical validation
+"Drills: Who's First, part 2 of 2",drill:wf-h-surg,b12d15919d,"Surgical, 08:00 · NCLEX level",Requires individual clinical validation
+"Drills: Who's First, part 2 of 2",drill:wf-h-psych,5b327926bd,"Adult psych, 13:00 · NCLEX level",Requires individual clinical validation
+"Drills: Who's First, part 2 of 2",drill:wf-h-ld,c6118992bf,"Labor and delivery, 22:00 · NCLEX level",Requires individual clinical validation
+"Drills: Who's First, part 2 of 2",drill:wf-h-cardiac,8f48c44e2c,"Cardiac step-down, 04:00 · NCLEX level",Requires individual clinical validation
+"Drills: Who's First, part 2 of 2",drill:wf-h-peds,640a899467,"Pediatrics, 20:00 · NCLEX level",Requires individual clinical validation
+"Drills: Who's First, part 2 of 2",drill:wf-h-neuro,7fb9348988,"Neuro, 15:00 · NCLEX level",Requires individual clinical validation
+"Drills: Who's First, part 2 of 2",drill:wf-h-endo,acc548e41c,"Med-surg, 18:00 · NCLEX level",Requires individual clinical validation
+"Drills: Who's First, part 2 of 2",drill:wf-h-renal,4bd7c850dc,"Renal, 06:00 · NCLEX level",Requires individual clinical validation
+"Drills: Who's First, part 2 of 2",drill:wf-h-geri,dfe88f5c70,"Geriatrics, 11:00 · NCLEX level",Requires individual clinical validation
+"Drills: Who's First, part 2 of 2",drill:wf-h-resp,ff2c3011f7,"Pulmonary, 09:00 · NCLEX level",Requires individual clinical validation
+Drills: SBAR,drill:sb-hf,d8e94a118b,"Samuel Ortiz, calling Dr. Chen, hospitalist",Requires individual clinical validation
+Drills: SBAR,drill:sb-sepsis,a350a5ab52,"Eleanor Whitfield, calling Dr. Patel, hospitalist",Requires individual clinical validation
+Drills: SBAR,drill:sb-bleed,508e80da3c,"Margaret Doyle, calling Dr. Abara, orthopedics",Requires individual clinical validation
+Drills: SBAR,drill:sb-pca,5c26ad8d52,"Kevin Ramos, calling Rapid response nurse, then the surgeon",Requires individual clinical validation
+Drills: SBAR,drill:sb-lithium,dc37aae3cd,"Rosa Benitez, calling Dr. Lund, psychiatrist on call",Requires individual clinical validation
+Drills: SBAR,drill:sb-hyperk,2fb8053651,"Arthur Hale, calling Dr. Okoye, hospitalist",Requires individual clinical validation
+Drills: SBAR,drill:sb-stroke,f9a280053a,"Leon Feld, calling Stroke team, via the stroke alert",Requires individual clinical validation
+Drills: SBAR,drill:sb-asthma,4b61ae0fa6,"Jayden Brooks, calling Dr. Ames, pediatric resident",Requires individual clinical validation
+Drills: SBAR,drill:sb-transfusion,14a3e4dfb0,"Doris Moss, calling Dr. Iyer, oncology",Requires individual clinical validation
+Drills: SBAR,drill:sb-nms,8675352fee,"Leon Carter, calling Dr. Abrams, psychiatrist on call",Requires individual clinical validation
+Drills: SBAR,drill:sb-pph,5733915b1f,"Ana Reyes, calling Dr. Holt, OB",Requires individual clinical validation
+Drills: SBAR,drill:sb-compartment,d0b15389dc,"Kenji Sato, calling Dr. Fisher, orthopedics",Requires individual clinical validation
+Drills: SBAR,drill:sb-ich,feb84d601a,"Harriet Lowe, calling Dr. Mendez, hospitalist",Requires individual clinical validation
+Drills: SBAR,drill:sb-peds-dehyd,9bb9cc2be7,"Noah Bailey, calling Dr. Grant, pediatric resident",Requires individual clinical validation
+Drills: SBAR,drill:sb-suicide,00ffb0504a,"Tom Brennan, calling Dr. Vasquez, attending psychiatrist",Requires individual clinical validation
+Drills: SBAR,drill:sb-stemi,d0ece2a6f4,"Earl Watts, calling Dr. Ng, hospitalist",Requires individual clinical validation
+Drills: SBAR,drill:sb-h-hit,412659b346,"Paul Grady, calling Dr. Reyes, cardiology · NCLEX level",Requires individual clinical validation
+Drills: SBAR,drill:sb-h-preE,0cea7b3f05,"Tasha Green, calling Dr. Holt, OB · NCLEX level",Requires individual clinical validation
+Drills: SBAR,drill:sb-h-na,41f033fcb0,"Ellen Moore, calling Dr. Patel, hospitalist · NCLEX level",Requires individual clinical validation
+Drills: SBAR,drill:sb-h-gib,acc7518333,"Walter Kim, calling Dr. Shah, hospitalist · NCLEX level",Requires individual clinical validation
+Drills: De-escalation,drill:de-ed-wait,606beb90dc,"Luis Reyes, ED waiting room, 16:20 (agitation starts at 6/10)",Requires individual clinical validation
+Drills: De-escalation,drill:de-hold,5b08e2b286,"Nadia Farouk, Adult psych, 11:00 (agitation starts at 6/10)",Requires individual clinical validation
+Drills: De-escalation,drill:de-sundown,9d8c01fc05,"Harold Pike, Med-surg, 18:30 (agitation starts at 5/10)",Requires individual clinical validation
+Drills: De-escalation,drill:de-teen-phone,8d73d3848d,"Kai, Teen psych, 21:00 (agitation starts at 5/10)",Requires individual clinical validation
+Drills: De-escalation,drill:de-withdrawal,cbd5961db1,"Greg Tate, Med-surg, 02:00 (agitation starts at 6/10)",Requires individual clinical validation
+Drills: De-escalation,drill:de-family,5d20e9fc8a,"Dana Whitfield, Med-surg, 13:00 (agitation starts at 6/10)",Requires individual clinical validation
+Drills: De-escalation,drill:de-chair,19b9877e75,"Victor Kane, Adult psych, 15:00 (agitation starts at 7/10)",Requires individual clinical validation
+Drills: De-escalation,drill:de-pain,97be923dbd,"Tina Marsh, Surgical, 04:00 (agitation starts at 5/10)",Requires individual clinical validation
+Drills: De-escalation,drill:de-intox-ama,131049d075,"Rick Dawson, ED, 01:30 (agitation starts at 6/10)",Requires individual clinical validation
+Drills: De-escalation,drill:de-paranoid,e5a76a22b1,"Celia Vance, Adult psych, 12:15 (agitation starts at 6/10)",Requires individual clinical validation
+Drills: De-escalation,drill:de-parent-ivs,d4053ef81f,"Denise Carter, Pediatrics, 15:00 (agitation starts at 7/10)",Requires individual clinical validation
+Drills: De-escalation,drill:de-ama-cp,321aa1490e,"Frank Morris, Telemetry, 18:00 (agitation starts at 6/10)",Requires individual clinical validation
+Drills: De-escalation,drill:de-icu-delirium,0f9fdb4d80,"Ruth Gallo, ICU, 03:00 (agitation starts at 7/10)",Requires individual clinical validation
+Drills: De-escalation,drill:de-mania,8b84fffd17,"Dev Anand, Adult psych, 22:30 (agitation starts at 7/10)",Requires individual clinical validation
+Drills: De-escalation,drill:de-lateral,645d140270,"Dr. Raines, Med-surg hallway, 08:15 (agitation starts at 7/10)",Requires individual clinical validation
+Drills: De-escalation,drill:de-dementia-bath,c268c3c697,"Mabel Ortiz, Med-surg, 09:00 (agitation starts at 6/10)",Requires individual clinical validation
+Drills: De-escalation,drill:de-h-grief,45e8dc7cdc,"Carla Diaz, Med-surg, 20:00 · NCLEX level (agitation starts at 6/10)",Requires individual clinical validation
+Drills: De-escalation,drill:de-h-new-dx,374a9f2612,"Mark Ellis, Oncology, 16:00 · NCLEX level (agitation starts at 5/10)",Requires individual clinical validation
+Drills: De-escalation,drill:de-h-refuse,72cd832a43,"Ivy Chen, Adult psych, 09:00 · NCLEX level (agitation starts at 6/10)",Requires individual clinical validation
+Drills: De-escalation,drill:de-h-veteran,7c7d254faf,"Ray Ortiz, ICU step-down, 02:30 · NCLEX level (agitation starts at 7/10)",Requires individual clinical validation
+Drills: De-escalation,drill:de-h-teen-od,0b83d8c0fa,"Riley, Pediatrics, 10:00 · NCLEX level (agitation starts at 6/10)",Requires individual clinical validation
+Drills: De-escalation,drill:de-h-son-ama,b0b4533512,"Victor Hale, Med-surg, 17:30 · NCLEX level (agitation starts at 6/10)",Requires individual clinical validation
+"NCLEX questions after each shift, part 1 of 3",ngn:ms1-bow,bf575bf6cb,medsurg-4w-1 · Bowtie · Prioritize hypotheses,Requires individual clinical validation
+"NCLEX questions after each shift, part 1 of 3",ngn:ms1-mat,44fa83f69f,medsurg-4w-1 · Matrix · Generate solutions,Requires individual clinical validation
+"NCLEX questions after each shift, part 1 of 3",ngn:ms1-sata,dcdb56154e,medsurg-4w-1 · Select all · Take action,Requires individual clinical validation
+"NCLEX questions after each shift, part 1 of 3",ngn:ms1-ch1,303e316f3c,medsurg-4w-1 · Electrolytes and cardiac drugs · NCLEX challenge · Generate solutions,Requires individual clinical validation
+"NCLEX questions after each shift, part 1 of 3",ngn:ms1-ch2,d3af0a0bd9,medsurg-4w-1 · Necrotizing soft tissue infection · NCLEX challenge · Analyze cues,Requires individual clinical validation
+"NCLEX questions after each shift, part 1 of 3",ngn:ms2-bow,cbce24f5c4,medsurg-4w-2 · Bowtie · Prioritize hypotheses,Requires individual clinical validation
+"NCLEX questions after each shift, part 1 of 3",ngn:ms2-hl,faaf772ed7,medsurg-4w-2 · Highlight · Recognize cues,Requires individual clinical validation
+"NCLEX questions after each shift, part 1 of 3",ngn:ms2-mat,6eea8b47a9,medsurg-4w-2 · Matrix · Generate solutions,Requires individual clinical validation
+"NCLEX questions after each shift, part 1 of 3",ngn:ms2-ch1,633057a2b8,medsurg-4w-2 · Delirium tremens · NCLEX challenge · Prioritize hypotheses,Requires individual clinical validation
+"NCLEX questions after each shift, part 1 of 3",ngn:ms2-ch2,f42e7b416c,medsurg-4w-2 · Acute hemolytic transfusion reaction · NCLEX challenge · Take action,Requires individual clinical validation
+"NCLEX questions after each shift, part 1 of 3",ngn:ms3-bow,4053199484,medsurg-4w-3 · Bowtie · Prioritize hypotheses,Requires individual clinical validation
+"NCLEX questions after each shift, part 1 of 3",ngn:ms3-sata,25f81eaddc,medsurg-4w-3 · Select all · Recognize cues,Requires individual clinical validation
+"NCLEX questions after each shift, part 1 of 3",ngn:ms3-cloze,be483027bd,medsurg-4w-3 · Drop-down · Evaluate outcomes,Requires individual clinical validation
+"NCLEX questions after each shift, part 1 of 3",ngn:ms3-ch1,7a97c79fc2,medsurg-4w-3 · Delirium from urinary retention · NCLEX challenge · Recognize cues,Requires individual clinical validation
+"NCLEX questions after each shift, part 1 of 3",ngn:ms3-ch2,d229133f39,medsurg-4w-3 · DKA treatment response · NCLEX challenge · Evaluate outcomes,Requires individual clinical validation
+"NCLEX questions after each shift, part 1 of 3",ngn:sd-bow,35e4623556,stepdown-6e-1 · Bowtie · Prioritize hypotheses,Requires individual clinical validation
+"NCLEX questions after each shift, part 1 of 3",ngn:sd-mat,8a1bf0ffc1,stepdown-6e-1 · Matrix · Generate solutions,Requires individual clinical validation
+"NCLEX questions after each shift, part 1 of 3",ngn:sd-sata,e1304c1519,stepdown-6e-1 · Select all · Take action,Requires individual clinical validation
+"NCLEX questions after each shift, part 1 of 3",ngn:sd-ch1,58e2411cca,stepdown-6e-1 · Retroperitoneal bleed after PCI · NCLEX challenge · Prioritize hypotheses,Requires individual clinical validation
+"NCLEX questions after each shift, part 2 of 3",ngn:sd-ch2,7fa73920df,stepdown-6e-1 · Heart failure with reduced EF · NCLEX challenge · Generate solutions,Requires individual clinical validation
+"NCLEX questions after each shift, part 2 of 3",ngn:p3-bow,f1e80aaa42,psych-3e-1 · Bowtie · Prioritize hypotheses,Requires individual clinical validation
+"NCLEX questions after each shift, part 2 of 3",ngn:p3-hl,73dae8af29,psych-3e-1 · Highlight · Recognize cues,Requires individual clinical validation
+"NCLEX questions after each shift, part 2 of 3",ngn:p3-mat,b6bf2a06ad,psych-3e-1 · Matrix · Generate solutions,Requires individual clinical validation
+"NCLEX questions after each shift, part 2 of 3",ngn:p3-ch1,d5727743c4,psych-3e-1 · Psychogenic polydipsia · NCLEX challenge · Prioritize hypotheses,Requires individual clinical validation
+"NCLEX questions after each shift, part 2 of 3",ngn:p3-ch2,310fd8236b,psych-3e-1 · Least restrictive intervention · NCLEX challenge · Generate solutions,Requires individual clinical validation
+"NCLEX questions after each shift, part 2 of 3",ngn:p4-bow,a705360ce0,psych-4n-1 · Bowtie · Prioritize hypotheses,Requires individual clinical validation
+"NCLEX questions after each shift, part 2 of 3",ngn:p4-cloze,a0d40cbc62,psych-4n-1 · Drop-down · Generate solutions,Requires individual clinical validation
+"NCLEX questions after each shift, part 2 of 3",ngn:p4-sata,c10423b952,psych-4n-1 · Select all · Take action,Requires individual clinical validation
+"NCLEX questions after each shift, part 2 of 3",ngn:p4-ch1,a4a487fbb3,psych-4n-1 · Mandated reporting · NCLEX challenge · Take action,Requires individual clinical validation
+"NCLEX questions after each shift, part 2 of 3",ngn:p4-ch2,2a47e8d32b,psych-4n-1 · Refeeding syndrome · NCLEX challenge · Recognize cues,Requires individual clinical validation
+"NCLEX questions after each shift, part 2 of 3",ngn:ed-bow,c63f1b534a,ed-podb-1 · Bowtie · Prioritize hypotheses,Requires individual clinical validation
+"NCLEX questions after each shift, part 2 of 3",ngn:ed-hl,76df489c35,ed-podb-1 · Highlight · Recognize cues,Requires individual clinical validation
+"NCLEX questions after each shift, part 2 of 3",ngn:ed-sata,5f2da29a2b,ed-podb-1 · Select all · Take action,Requires individual clinical validation
+"NCLEX questions after each shift, part 2 of 3",ngn:ed-ch1,32dcb09d2d,ed-podb-1 · Right ventricular infarction · NCLEX challenge · Generate solutions,Requires individual clinical validation
+"NCLEX questions after each shift, part 2 of 3",ngn:ed-ch2,4fe0f9f1a3,ed-podb-1 · Subdural hematoma on anticoagulation · NCLEX challenge · Prioritize hypotheses,Requires individual clinical validation
+"NCLEX questions after each shift, part 2 of 3",ngn:icu-bow,e559ac9968,icu-3w-1 · Bowtie · Prioritize hypotheses,Requires individual clinical validation
+"NCLEX questions after each shift, part 2 of 3",ngn:icu-mat,35235fcbd8,icu-3w-1 · Matrix · Analyze cues,Requires individual clinical validation
+"NCLEX questions after each shift, part 2 of 3",ngn:icu-sata,26d7a3cfb7,icu-3w-1 · Select all · Evaluate outcomes,Requires individual clinical validation
+"NCLEX questions after each shift, part 3 of 3",ngn:icu-ch1,2b776aa862,icu-3w-1 · Cardiac tamponade after heart surgery · NCLEX challenge · Recognize cues,Requires individual clinical validation
+"NCLEX questions after each shift, part 3 of 3",ngn:icu-ch2,900d7e42b8,icu-3w-1 · Vasopressor extravasation · NCLEX challenge · Take action,Requires individual clinical validation
+"NCLEX questions after each shift, part 3 of 3",ngn:ld-mat,e161be7b12,ld-2s-1 · Matrix · Analyze cues,Requires individual clinical validation
+"NCLEX questions after each shift, part 3 of 3",ngn:ld-bow,93ba0cd2da,ld-2s-1 · Bowtie · Prioritize hypotheses,Requires individual clinical validation
+"NCLEX questions after each shift, part 3 of 3",ngn:ld-sata,2da8c7585d,ld-2s-1 · Select all · Take action,Requires individual clinical validation
+"NCLEX questions after each shift, part 3 of 3",ngn:ld-ch1,e6db1a3c0c,ld-2s-1 · Uterine rupture · NCLEX challenge · Recognize cues,Requires individual clinical validation
+"NCLEX questions after each shift, part 3 of 3",ngn:ld-ch2,51d37a7d8e,ld-2s-1 · Intraamniotic infection · NCLEX challenge · Analyze cues,Requires individual clinical validation
+"NCLEX questions after each shift, part 3 of 3",ngn:ob-bow,8e6cfe239d,ob-2n-1 · Bowtie · Prioritize hypotheses,Requires individual clinical validation
+"NCLEX questions after each shift, part 3 of 3",ngn:ob-mat,ff647f91f0,ob-2n-1 · Matrix · Recognize cues,Requires individual clinical validation
+"NCLEX questions after each shift, part 3 of 3",ngn:ob-cloze,b65726fe19,ob-2n-1 · Drop-down · Generate solutions,Requires individual clinical validation
+"NCLEX questions after each shift, part 3 of 3",ngn:ob-ch1,525ce7d4b4,ob-2n-1 · Newborn hypoglycemia · NCLEX challenge · Take action,Requires individual clinical validation
+"NCLEX questions after each shift, part 3 of 3",ngn:ob-ch2,f4949ee575,ob-2n-1 · Postpartum findings · NCLEX challenge · Analyze cues,Requires individual clinical validation
+"NCLEX questions after each shift, part 3 of 3",ngn:pd-bow,448e2d5788,peds-5s-1 · Bowtie · Prioritize hypotheses,Requires individual clinical validation
+"NCLEX questions after each shift, part 3 of 3",ngn:pd-mat,686f6df348,peds-5s-1 · Matrix · Recognize cues,Requires individual clinical validation
+"NCLEX questions after each shift, part 3 of 3",ngn:pd-sata,29eb307089,peds-5s-1 · Select all · Generate solutions,Requires individual clinical validation
+"NCLEX questions after each shift, part 3 of 3",ngn:pd-ch1,c2093f7bb1,peds-5s-1 · Bruising and abuse · NCLEX challenge · Analyze cues,Requires individual clinical validation
+"NCLEX questions after each shift, part 3 of 3",ngn:pd-ch2,2b04d7d8b1,peds-5s-1 · Bronchiolitis with respiratory failure · NCLEX challenge · Prioritize hypotheses,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 1 of 3",ngn:qb-mgmt-1,2b431426a2,Prioritizing a client group · Prioritize hypotheses,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 1 of 3",ngn:qb-mgmt-2,0be13f26a3,Delegation to UAP · Generate solutions,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 1 of 3",ngn:qb-mgmt-5,01e5a7bffe,Supervising delegated care · Take action,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 1 of 3",ngn:qb-mgmt-9,52916ceafd,Elements of negligence · Analyze cues,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 1 of 3",ngn:qb-mgmt-14,4dff3c9022,Medication error reporting · Evaluate outcomes,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 1 of 3",ngn:qb-mgmt-21,1f9004f780,Performance improvement · Evaluate outcomes,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 1 of 3",ngn:qb-mgmt-25,7e8eb0cf08,Barcode scanning alerts · Take action,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 1 of 3",ngn:qb-safe-1,9ca8da84f2,C. difficile precautions · Evaluate outcomes,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 1 of 3",ngn:qb-safe-6,76e6198555,Transmission-based precautions · Analyze cues,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 1 of 3",ngn:qb-safe-11,e4d7d2957f,Medication error response · Take action,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 1 of 3",ngn:qb-safe-15,9236d5c295,Radiation implant safety · Prioritize hypotheses,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 1 of 3",ngn:qb-safe-16,26f06ee48a,Safe patient handling · Generate solutions,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 1 of 3",ngn:qb-hp-12,b2b85549ed,Normal aging changes · Recognize cues,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 1 of 3",ngn:qb-pharm-2,5b5dfe90eb,IV infusion rate · Take action,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 1 of 3",ngn:qb-pharm-5,fdfcacfc2c,Drops per minute · Generate solutions,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 1 of 3",ngn:qb-pharm-9,e8b5159b52,Potassium chloride safety · Recognize cues,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 1 of 3",ngn:qb-pharm-12,adb642aec2,Hypoglycemia rule of 15 · Take action,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 1 of 3",ngn:qb-pharm-17,d4e3279b94,Vancomycin infusion reaction · Analyze cues,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 1 of 3",ngn:qb-pharm-21,6b09744055,Aminoglycosides and C. difficile · Recognize cues,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 1 of 3",ngn:qb-pharm-26,55ab5038bd,Insulin types and timing · Prioritize hypotheses,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 1 of 3",ngn:qb-pharm-28,04ed8cfd05,Transfusion reaction · Prioritize hypotheses,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 1 of 3",ngn:qb-risk-3,2a6e9163ad,Hyponatremia safety · Take action,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 1 of 3",ngn:qb-risk-7,ba74c99a4e,Paracentesis preparation · Generate solutions,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 2 of 3",ngn:qb-risk-10,6a4ec6d9e9,Compartment syndrome · Prioritize hypotheses,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 2 of 3",ngn:qb-risk-15,9edb9af454,Wound evisceration · Take action,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 2 of 3",ngn:qb-risk-16,259dfb1571,Rapid response criteria · Prioritize hypotheses,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 2 of 3",ngn:qb-basic-2,ff5f0c5009,Pressure injury prevention · Generate solutions,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 2 of 3",ngn:qb-basic-5,afa191c9c9,Dysphagia precautions · Evaluate outcomes,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 2 of 3",ngn:qb-basic-7,c4371bbf9e,CAUTI prevention · Evaluate outcomes,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 2 of 3",ngn:qb-basic-8,15c57fee67,Sleep disruption in hospital · Recognize cues,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 2 of 3",ngn:qb-basic-9,a4969063f1,Pain assessment scales · Recognize cues,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 2 of 3",ngn:qb-phys-8,492f3d96f9,Autonomic dysreflexia · Take action,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 2 of 3",ngn:qb-phys-10,83d1111dfc,Early hypovolemic shock · Recognize cues,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 2 of 3",ngn:qb-phys-12,5f0a4c93a6,Acute pancreatitis · Prioritize hypotheses,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 2 of 3",ngn:qb-phys-13,effe798d05,COPD and acid-base · Analyze cues,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 2 of 3",ngn:qb-phys-14,3f07df56b3,Pneumothorax and chest tube · Evaluate outcomes,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 2 of 3",ngn:qb-phys-17,bf6754f1c7,Adrenal crisis · Prioritize hypotheses,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 2 of 3",ngn:qb-psy-5,1e4bb53be9,"Delirium, dementia, depression · Analyze cues",Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 2 of 3",ngn:qb-psy-10,6c1df57da7,Therapeutic communication · Evaluate outcomes,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 2 of 3",ngn:sa-mgmt-1,f064aa16b9,Prioritizing a possible PE · Prioritize hypotheses,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 2 of 3",ngn:sa-mgmt-5,e488fe7ec1,Escalating postoperative hemorrhage · Take action,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 2 of 3",ngn:sa-mgmt-6,8ae0f0cae5,Incident reports and fall charting · Evaluate outcomes,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 2 of 3",ngn:sa-health-6,71fc6246a0,Aging versus acute change · Analyze cues,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 2 of 3",ngn:sa-psych-2,a27f5627d6,Depression in an older widower · Prioritize hypotheses,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 2 of 3",ngn:sa-psych-4,6431f9fa37,Denial and anger in grief · Analyze cues,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 2 of 3",ngn:sa-basic-1,523362872b,Enteral feeding safety · Recognize cues,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 3 of 3",ngn:sa-basic-4,5e0ab7eab5,Fecal impaction on opioids · Prioritize hypotheses,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 3 of 3",ngn:sa-basic-5,b74a6151d0,Colostomy pouch change · Take action,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 3 of 3",ngn:sa-basic-6,5ce45d8664,PAINAD reassessment · Evaluate outcomes,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 3 of 3",ngn:sa-pharm-4,e882966e1e,Managing vancomycin infusion reaction · Take action,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 3 of 3",ngn:sa-risk-1,15267dbb62,Post-paracentesis hypotension · Evaluate outcomes,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 3 of 3",ngn:sa-risk-5,8b0d1f9f89,Metabolic alkalosis from NG suction · Analyze cues,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 3 of 3",ngn:sa-phys-2,8da4a8789c,SIADH response to treatment · Evaluate outcomes,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 3 of 3",ngn:sa-phys-4,ee1413a7af,Metabolic acidosis from diarrhea · Analyze cues,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 3 of 3",ngn:calc-1,f47aeda3b2,Gabapentin capsules per dose · Take action,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 3 of 3",ngn:calc-2,768ced81c7,Levothyroxine mg to mcg tablets · Take action,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 3 of 3",ngn:calc-3,99c44b27e4,Digoxin half tablet · Take action,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 3 of 3",ngn:calc-4,2e0d94e08c,Amoxicillin oral suspension volume · Take action,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 3 of 3",ngn:calc-5,356162d3a4,Subcutaneous heparin volume · Take action,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 3 of 3",ngn:calc-6,061cde2870,Enoxaparin weight-based dose · Take action,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 3 of 3",ngn:calc-8,55248c8310,Pump rate over 8 hours · Take action,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 3 of 3",ngn:calc-9,585d07d223,Pump rate over 12 hours · Take action,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 3 of 3",ngn:calc-11,a3ac2a7be0,Drip rate with a 10 gtt/mL set · Take action,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 3 of 3",ngn:calc-12,3b2b56c010,IV piggyback drip rate · Take action,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 3 of 3",ngn:calc-14,d3bfe69b23,Infusion time remaining · Take action,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 3 of 3",ngn:calc-15,d6d8560297,Gentamicin mg/kg dose · Take action,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 3 of 3",ngn:calc-23,40d6f3a0bd,Heparin bolus volume · Take action,Requires individual clinical validation
+"NCLEX question bank: Medical-surgical, part 3 of 3",ngn:calc-30,d0b062bb12,Shift intake total · Take action,Requires individual clinical validation
+NCLEX question bank: Emergency,ngn:qb-mgmt-8,6a2e04487f,POLST and code status · Take action,Requires individual clinical validation
+NCLEX question bank: Emergency,ngn:qb-mgmt-22,23c0b67dea,Mass casualty triage · Prioritize hypotheses,Requires individual clinical validation
+NCLEX question bank: Emergency,ngn:qb-mgmt-26,963eabc718,EHR downtime · Generate solutions,Requires individual clinical validation
+NCLEX question bank: Emergency,ngn:qb-safe-4,5710b36d7d,Airborne precautions for TB · Generate solutions,Requires individual clinical validation
+NCLEX question bank: Emergency,ngn:qb-safe-12,9a41489b87,Needlestick exposure · Take action,Requires individual clinical validation
+NCLEX question bank: Emergency,ngn:qb-hp-8,b2cf6e9c40,Stages of labor · Analyze cues,Requires individual clinical validation
+NCLEX question bank: Emergency,ngn:qb-pharm-15,af9e75c196,Lithium toxicity · Analyze cues,Requires individual clinical validation
+NCLEX question bank: Emergency,ngn:qb-risk-5,7a700ef6de,Contrast CT and metformin · Generate solutions,Requires individual clinical validation
+NCLEX question bank: Emergency,ngn:qb-risk-8,cd2e6fe359,Thoracentesis complications · Evaluate outcomes,Requires individual clinical validation
+NCLEX question bank: Emergency,ngn:qb-phys-1,6086e7b7a9,Status epilepticus · Generate solutions,Requires individual clinical validation
+NCLEX question bank: Emergency,ngn:qb-phys-3,d131821a67,Stable SVT · Take action,Requires individual clinical validation
+NCLEX question bank: Emergency,ngn:qb-phys-5,19089de17c,Diabetic ketoacidosis · Prioritize hypotheses,Requires individual clinical validation
+NCLEX question bank: Emergency,ngn:qb-phys-15,4df21b2428,Acute asthma exacerbation · Generate solutions,Requires individual clinical validation
+NCLEX question bank: Emergency,ngn:qb-psy-6,2f954cde7f,Escalating agitation · Recognize cues,Requires individual clinical validation
+NCLEX question bank: Emergency,ngn:qb-psy-9,d5b73956bd,Opioid withdrawal · Prioritize hypotheses,Requires individual clinical validation
+NCLEX question bank: Emergency,ngn:sa-psych-3,f7370c9b65,Elder abuse cues · Recognize cues,Requires individual clinical validation
+NCLEX question bank: Emergency,ngn:sa-psych-6,5ed0496594,Naloxone and buprenorphine teaching · Evaluate outcomes,Requires individual clinical validation
+NCLEX question bank: Emergency,ngn:sa-phys-1,1a8b6cb4a8,Hyperosmolar hyperglycemic state · Prioritize hypotheses,Requires individual clinical validation
+NCLEX question bank: Emergency,ngn:sa-phys-3,b5b9025009,Adrenal crisis cues · Recognize cues,Requires individual clinical validation
+NCLEX question bank: Emergency,ngn:sa-phys-5,b37e445fc7,Neurogenic shock · Generate solutions,Requires individual clinical validation
+NCLEX question bank: Emergency,ngn:calc-7,8f3fb86c4e,Reconstituted ceftriaxone IM · Take action,Requires individual clinical validation
+NCLEX question bank: Emergency,ngn:calc-28,d4a5fe5da5,Parkland first 8 hours volume · Take action,Requires individual clinical validation
+NCLEX question bank: Emergency,ngn:calc-29,364b842e5f,Parkland rate after delayed start · Take action,Requires individual clinical validation
+NCLEX question bank: Community and fundamentals,ngn:qb-mgmt-7,6a753019cb,Advocacy and interpreters · Take action,Requires individual clinical validation
+NCLEX question bank: Community and fundamentals,ngn:qb-mgmt-20,12670d8ce1,Referrals and case management · Generate solutions,Requires individual clinical validation
+NCLEX question bank: Community and fundamentals,ngn:qb-safe-9,d1600baa0f,Fall risk at home · Recognize cues,Requires individual clinical validation
+NCLEX question bank: Community and fundamentals,ngn:qb-safe-14,ba333d7e84,Safe chemotherapy handling · Generate solutions,Requires individual clinical validation
+NCLEX question bank: Community and fundamentals,ngn:qb-hp-2,333693ddfe,Vaccine contraindications · Take action,Requires individual clinical validation
+NCLEX question bank: Community and fundamentals,ngn:qb-hp-11,0637615ed6,Breastfeeding teaching · Generate solutions,Requires individual clinical validation
+NCLEX question bank: Community and fundamentals,ngn:qb-pharm-10,696a730540,Warfarin and high INR · Generate solutions,Requires individual clinical validation
+NCLEX question bank: Community and fundamentals,ngn:qb-pharm-13,aac25ecb79,ACE inhibitor angioedema · Prioritize hypotheses,Requires individual clinical validation
+NCLEX question bank: Community and fundamentals,ngn:qb-pharm-19,6704599f48,DOAC teaching · Evaluate outcomes,Requires individual clinical validation
+NCLEX question bank: Community and fundamentals,ngn:qb-pharm-25,7ef02da56c,TPN safety · Generate solutions,Requires individual clinical validation
+NCLEX question bank: Community and fundamentals,ngn:qb-risk-4,9c535cbe5e,Laboratory value follow-up · Recognize cues,Requires individual clinical validation
+NCLEX question bank: Community and fundamentals,ngn:qb-risk-13,f86de11534,MRI safety screening · Recognize cues,Requires individual clinical validation
+NCLEX question bank: Community and fundamentals,ngn:qb-basic-1,708bf44d9b,Pressure injury staging · Analyze cues,Requires individual clinical validation
+NCLEX question bank: Community and fundamentals,ngn:qb-basic-4,d735d9c58e,Bolus gastrostomy feeding · Take action,Requires individual clinical validation
+NCLEX question bank: Community and fundamentals,ngn:qb-basic-10,85d514800a,End-of-life comfort care · Take action,Requires individual clinical validation
+NCLEX question bank: Community and fundamentals,ngn:qb-basic-11,9a0cd97bc4,Cane teaching · Evaluate outcomes,Requires individual clinical validation
+NCLEX question bank: Community and fundamentals,ngn:qb-basic-12,25fc6b9e54,Bowel program after SCI · Generate solutions,Requires individual clinical validation
+NCLEX question bank: Community and fundamentals,ngn:qb-psy-12,a79948fbea,Elder neglect · Take action,Requires individual clinical validation
+NCLEX question bank: Community and fundamentals,ngn:sa-health-1,902270b5e3,Growth at 12 months · Recognize cues,Requires individual clinical validation
+NCLEX question bank: Community and fundamentals,ngn:sa-health-5,7c5df82902,Adult cancer screening schedule · Take action,Requires individual clinical validation
+NCLEX question bank: Community and fundamentals,ngn:sa-basic-2,1caf8575cd,Non-weight-bearing crutch gait · Evaluate outcomes,Requires individual clinical validation
+NCLEX question bank: Critical care,ngn:qb-mgmt-12,df3487a028,Ethical principles · Analyze cues,Requires individual clinical validation
+NCLEX question bank: Critical care,ngn:qb-mgmt-17,5e33074d1b,Impaired colleague · Take action,Requires individual clinical validation
+NCLEX question bank: Critical care,ngn:qb-mgmt-24,53c2a51af3,Unsafe float assignment · Generate solutions,Requires individual clinical validation
+NCLEX question bank: Critical care,ngn:qb-safe-2,6121abb556,PPE doffing sequence · Take action,Requires individual clinical validation
+NCLEX question bank: Critical care,ngn:qb-safe-10,cedd75bc90,Restraint safety · Evaluate outcomes,Requires individual clinical validation
+NCLEX question bank: Critical care,ngn:qb-pharm-3,ff6efa645e,Norepinephrine mcg/kg/min · Take action,Requires individual clinical validation
+NCLEX question bank: Critical care,ngn:qb-pharm-8,bc69f2e1b1,Insulin infusion rate · Take action,Requires individual clinical validation
+NCLEX question bank: Critical care,ngn:qb-pharm-23,c372dad2d5,IV site complications · Analyze cues,Requires individual clinical validation
+NCLEX question bank: Critical care,ngn:qb-risk-2,73a36fab01,ABG stepwise interpretation · Analyze cues,Requires individual clinical validation
+NCLEX question bank: Critical care,ngn:qb-risk-9,63b4f8eae7,Increased intracranial pressure · Recognize cues,Requires individual clinical validation
+NCLEX question bank: Critical care,ngn:qb-basic-3,8e26368037,Aspiration during tube feeding · Prioritize hypotheses,Requires individual clinical validation
+NCLEX question bank: Critical care,ngn:qb-phys-4,0ca4f197da,Ventilator alarms · Analyze cues,Requires individual clinical validation
+NCLEX question bank: Critical care,ngn:qb-phys-6,1ec608eac2,SIADH versus diabetes insipidus · Analyze cues,Requires individual clinical validation
+NCLEX question bank: Critical care,ngn:qb-phys-7,31717faa99,Increased intracranial pressure · Recognize cues,Requires individual clinical validation
+NCLEX question bank: Critical care,ngn:sa-mgmt-4,13329b2e2c,Honoring an advance directive · Take action,Requires individual clinical validation
+NCLEX question bank: Critical care,ngn:sa-basic-3,992fdf9d56,Stage 3 pressure injury · Analyze cues,Requires individual clinical validation
+NCLEX question bank: Critical care,ngn:sa-pharm-6,2227427c1a,Venous air embolism · Take action,Requires individual clinical validation
+NCLEX question bank: Critical care,ngn:sa-risk-4,36ddd2918e,Chest tube disconnection · Take action,Requires individual clinical validation
+NCLEX question bank: Critical care,ngn:calc-19,a906f4d1d2,Dopamine mcg/kg/min to mL/h · Take action,Requires individual clinical validation
+NCLEX question bank: Critical care,ngn:calc-21,73693fc779,Amiodarone mg/min to mL/h · Take action,Requires individual clinical validation
+NCLEX question bank: Critical care,ngn:calc-22,da330c56fd,Lidocaine mg/min to mL/h · Take action,Requires individual clinical validation
+NCLEX question bank: Cardiac and step-down,ngn:qb-mgmt-3,4f9847a460,Assignment to the LPN · Generate solutions,Requires individual clinical validation
+NCLEX question bank: Cardiac and step-down,ngn:qb-mgmt-13,da4d22f62a,Documenting a fall · Recognize cues,Requires individual clinical validation
+NCLEX question bank: Cardiac and step-down,ngn:qb-mgmt-18,7b0db1f3a0,SBAR to the provider · Take action,Requires individual clinical validation
+NCLEX question bank: Cardiac and step-down,ngn:qb-pharm-1,ac0b87939d,Oral tablet dosage · Generate solutions,Requires individual clinical validation
+NCLEX question bank: Cardiac and step-down,ngn:qb-pharm-4,9b67a5b9e9,Heparin units to mL/h · Take action,Requires individual clinical validation
+NCLEX question bank: Cardiac and step-down,ngn:qb-pharm-11,2e47f877fe,Digoxin toxicity · Prioritize hypotheses,Requires individual clinical validation
+NCLEX question bank: Cardiac and step-down,ngn:qb-pharm-18,a07130f4e3,Heparin and bleeding · Take action,Requires individual clinical validation
+NCLEX question bank: Cardiac and step-down,ngn:qb-pharm-24,03d5166219,Antihypertensive hold parameters · Take action,Requires individual clinical validation
+NCLEX question bank: Cardiac and step-down,ngn:qb-risk-1,aa2ab98e36,Hypokalemia with digoxin · Prioritize hypotheses,Requires individual clinical validation
+NCLEX question bank: Cardiac and step-down,ngn:qb-risk-6,68aafbc833,Cardiac catheterization bleeding · Take action,Requires individual clinical validation
+NCLEX question bank: Cardiac and step-down,ngn:qb-risk-12,4db74448ae,Chest tube management · Generate solutions,Requires individual clinical validation
+NCLEX question bank: Cardiac and step-down,ngn:qb-phys-2,eaaf81c779,Symptomatic bradycardia · Generate solutions,Requires individual clinical validation
+NCLEX question bank: Cardiac and step-down,ngn:qb-phys-9,2fd568b69d,Ventricular fibrillation · Take action,Requires individual clinical validation
+NCLEX question bank: Cardiac and step-down,ngn:qb-phys-11,9e1f6ad166,Acute myocardial infarction · Recognize cues,Requires individual clinical validation
+NCLEX question bank: Cardiac and step-down,ngn:sa-mgmt-2,f4ce228457,Delegating tasks on step-down · Generate solutions,Requires individual clinical validation
+NCLEX question bank: Cardiac and step-down,ngn:sa-safety-5,890bc6b1db,Wrong-patient opioid error · Analyze cues,Requires individual clinical validation
+NCLEX question bank: Cardiac and step-down,ngn:sa-risk-2,5470d0ff20,Post-bronchoscopy monitoring · Recognize cues,Requires individual clinical validation
+NCLEX question bank: Cardiac and step-down,ngn:sa-risk-6,77c6afefd4,Pre-catheterization contrast risks · Generate solutions,Requires individual clinical validation
+NCLEX question bank: Cardiac and step-down,ngn:sa-phys-6,7bc1d08bb4,Hypocalcemia after thyroidectomy · Generate solutions,Requires individual clinical validation
+NCLEX question bank: Pediatrics,ngn:qb-mgmt-11,4efcc9ac0b,Confidentiality and social media · Recognize cues,Requires individual clinical validation
+NCLEX question bank: Pediatrics,ngn:qb-mgmt-16,8cade15e36,Suspected child abuse · Prioritize hypotheses,Requires individual clinical validation
+NCLEX question bank: Pediatrics,ngn:qb-mgmt-23,6187ca0850,Chain of command · Take action,Requires individual clinical validation
+NCLEX question bank: Pediatrics,ngn:qb-safe-5,b33b3b2c9c,Droplet precautions · Generate solutions,Requires individual clinical validation
+NCLEX question bank: Pediatrics,ngn:qb-hp-1,ddbc4bdcf9,Infant developmental milestones · Recognize cues,Requires individual clinical validation
+NCLEX question bank: Pediatrics,ngn:qb-hp-10,58c0e15b36,Safe infant sleep · Recognize cues,Requires individual clinical validation
+NCLEX question bank: Pediatrics,ngn:qb-pharm-6,73073a3c04,Pediatric safe dose · Analyze cues,Requires individual clinical validation
+NCLEX question bank: Pediatrics,ngn:qb-risk-14,49ec7556b2,NG tube placement · Evaluate outcomes,Requires individual clinical validation
+NCLEX question bank: Pediatrics,ngn:qb-phys-16,0341c0556d,Sickle cell crisis · Evaluate outcomes,Requires individual clinical validation
+NCLEX question bank: Pediatrics,ngn:qb-psy-4,4e2c17ab42,Suspected child abuse · Generate solutions,Requires individual clinical validation
+NCLEX question bank: Pediatrics,ngn:sa-pharm-3,f2243c7cb6,Insulin with a missed meal · Analyze cues,Requires individual clinical validation
+NCLEX question bank: Pediatrics,ngn:calc-13,c9aa5c89f6,Microdrip rate for a child · Take action,Requires individual clinical validation
+NCLEX question bank: Pediatrics,ngn:calc-16,d0a052cb8b,Pediatric maximum daily dose · Generate solutions,Requires individual clinical validation
+NCLEX question bank: Pediatrics,ngn:calc-17,749505506e,Pediatric acetaminophen suspension volume · Take action,Requires individual clinical validation
+NCLEX question bank: Pediatrics,ngn:calc-18,9d1fb02f5f,Pediatric ibuprofen maximum dose · Generate solutions,Requires individual clinical validation
+NCLEX question bank: Pediatrics,ngn:calc-26,5a04494f99,Holliday-Segar daily maintenance fluid · Take action,Requires individual clinical validation
+NCLEX question bank: Pediatrics,ngn:calc-27,5ce4d78945,Hourly maintenance by 4-2-1 rule · Take action,Requires individual clinical validation
+NCLEX question bank: Obstetrics and newborn,ngn:qb-mgmt-4,c4a38f5dca,Postpartum delegation · Generate solutions,Requires individual clinical validation
+NCLEX question bank: Obstetrics and newborn,ngn:qb-hp-4,a56978bd94,Prenatal danger signs · Evaluate outcomes,Requires individual clinical validation
+NCLEX question bank: Obstetrics and newborn,ngn:qb-hp-5,54273a9fd6,Postpartum fundal assessment · Prioritize hypotheses,Requires individual clinical validation
+NCLEX question bank: Obstetrics and newborn,ngn:qb-hp-6,9beac2d0cc,Fetal heart rate decelerations · Analyze cues,Requires individual clinical validation
+NCLEX question bank: Obstetrics and newborn,ngn:qb-hp-7,2c8a453960,Late deceleration response · Take action,Requires individual clinical validation
+NCLEX question bank: Obstetrics and newborn,ngn:qb-hp-9,2a09aafa7c,Newborn vitamin K and eye prophylaxis · Evaluate outcomes,Requires individual clinical validation
+NCLEX question bank: Obstetrics and newborn,ngn:qb-pharm-7,ea4503b065,IV push volume · Take action,Requires individual clinical validation
+NCLEX question bank: Obstetrics and newborn,ngn:qb-pharm-20,552a8c5d7a,Blood transfusion safety · Generate solutions,Requires individual clinical validation
+NCLEX question bank: Obstetrics and newborn,ngn:qb-basic-6,8f9a861f86,Postpartum urinary retention · Analyze cues,Requires individual clinical validation
+NCLEX question bank: Obstetrics and newborn,ngn:qb-phys-18,4e52b4f8c4,Anaphylaxis · Take action,Requires individual clinical validation
+NCLEX question bank: Obstetrics and newborn,ngn:qb-psy-3,0b9978c4e2,Intimate partner violence screening · Take action,Requires individual clinical validation
+NCLEX question bank: Obstetrics and newborn,ngn:qb-psy-8,d9b605b8ba,Perinatal loss · Generate solutions,Requires individual clinical validation
+NCLEX question bank: Obstetrics and newborn,ngn:sa-health-2,c388b18485,Vaccines during pregnancy · Generate solutions,Requires individual clinical validation
+NCLEX question bank: Obstetrics and newborn,ngn:sa-health-3,ac84efca93,Placenta previa · Prioritize hypotheses,Requires individual clinical validation
+NCLEX question bank: Obstetrics and newborn,ngn:sa-health-4,1e38a09d18,Newborn discharge teaching · Evaluate outcomes,Requires individual clinical validation
+NCLEX question bank: Psychiatric,ngn:qb-mgmt-10,072d6a7101,Right to refuse medication · Evaluate outcomes,Requires individual clinical validation
+NCLEX question bank: Psychiatric,ngn:qb-mgmt-15,08ee8b0a44,Conflict resolution · Generate solutions,Requires individual clinical validation
+NCLEX question bank: Psychiatric,ngn:qb-safe-3,6a8c68ea15,Fire response RACE · Take action,Requires individual clinical validation
+NCLEX question bank: Psychiatric,ngn:qb-hp-3,9707754330,Lung cancer screening · Generate solutions,Requires individual clinical validation
+NCLEX question bank: Psychiatric,ngn:qb-pharm-16,e755cc530b,MAOI and tyramine · Evaluate outcomes,Requires individual clinical validation
+NCLEX question bank: Psychiatric,ngn:qb-pharm-22,099cff00ce,Neuroleptic malignant syndrome · Recognize cues,Requires individual clinical validation
+NCLEX question bank: Psychiatric,ngn:qb-psy-1,755dcdfcf5,Suicide risk communication · Recognize cues,Requires individual clinical validation
+NCLEX question bank: Psychiatric,ngn:qb-psy-2,ee2018eaec,Suicide precautions · Take action,Requires individual clinical validation
+NCLEX question bank: Psychiatric,ngn:qb-psy-7,22b11d3170,Safety plan teaching · Evaluate outcomes,Requires individual clinical validation
+NCLEX question bank: Psychiatric,ngn:qb-psy-11,0e4d507bb6,Command hallucinations · Prioritize hypotheses,Requires individual clinical validation
+NCLEX question bank: Psychiatric,ngn:sa-psych-1,479de9f201,Responding to adolescent self-harm · Take action,Requires individual clinical validation
+NCLEX question bank: Perioperative,ngn:qb-mgmt-6,c514242f26,Witnessing informed consent · Recognize cues,Requires individual clinical validation
+NCLEX question bank: Perioperative,ngn:qb-mgmt-19,69859d4aca,I-PASS handoff · Evaluate outcomes,Requires individual clinical validation
+NCLEX question bank: Perioperative,ngn:qb-safe-7,6a32fb53cc,Sterile field maintenance · Evaluate outcomes,Requires individual clinical validation
+NCLEX question bank: Perioperative,ngn:qb-safe-8,bee7b09acb,Wrong-site surgery prevention · Take action,Requires individual clinical validation
+NCLEX question bank: Perioperative,ngn:qb-pharm-14,5b3bf289e1,Naloxone and renarcotization · Evaluate outcomes,Requires individual clinical validation
+NCLEX question bank: Perioperative,ngn:qb-pharm-27,77f4e73cc4,Medication reconciliation · Recognize cues,Requires individual clinical validation
+NCLEX question bank: Perioperative,ngn:qb-risk-11,7ad177dbde,Moderate sedation monitoring · Recognize cues,Requires individual clinical validation
+Case studies: Pneumonia that turns septic; Heart failure that tips over; New diabetes in DKA,ngn:cs-pneumonia-sepsis-1,d162448ed3,Pneumonia that turns septic · item 1 · Highlight · Recognize cues,Requires individual clinical validation
+Case studies: Pneumonia that turns septic; Heart failure that tips over; New diabetes in DKA,ngn:cs-pneumonia-sepsis-2,e7d685d4dd,Pneumonia that turns septic · item 2 · Matrix · Analyze cues,Requires individual clinical validation
+Case studies: Pneumonia that turns septic; Heart failure that tips over; New diabetes in DKA,ngn:cs-pneumonia-sepsis-3,17cb4ea929,Pneumonia that turns septic · item 3 · Drop-down · Prioritize hypotheses,Requires individual clinical validation
+Case studies: Pneumonia that turns septic; Heart failure that tips over; New diabetes in DKA,ngn:cs-pneumonia-sepsis-4,034f97cea0,Pneumonia that turns septic · item 4 · Matrix · Generate solutions,Requires individual clinical validation
+Case studies: Pneumonia that turns septic; Heart failure that tips over; New diabetes in DKA,ngn:cs-pneumonia-sepsis-5,1171f15d2b,Pneumonia that turns septic · item 5 · Select all · Take action,Requires individual clinical validation
+Case studies: Pneumonia that turns septic; Heart failure that tips over; New diabetes in DKA,ngn:cs-pneumonia-sepsis-6,d972384208,Pneumonia that turns septic · item 6 · Matrix · Evaluate outcomes,Requires individual clinical validation
+Case studies: Pneumonia that turns septic; Heart failure that tips over; New diabetes in DKA,ngn:cs-heart-failure-1,91ec5d9dc6,Heart failure that tips over · item 1 · Select all · Recognize cues,Requires individual clinical validation
+Case studies: Pneumonia that turns septic; Heart failure that tips over; New diabetes in DKA,ngn:cs-heart-failure-2,5dccc923ab,Heart failure that tips over · item 2 · Drop-down · Analyze cues,Requires individual clinical validation
+Case studies: Pneumonia that turns septic; Heart failure that tips over; New diabetes in DKA,ngn:cs-heart-failure-3,4e7357f108,Heart failure that tips over · item 3 · Matrix · Prioritize hypotheses,Requires individual clinical validation
+Case studies: Pneumonia that turns septic; Heart failure that tips over; New diabetes in DKA,ngn:cs-heart-failure-4,3ba7a7083a,Heart failure that tips over · item 4 · Select all · Generate solutions,Requires individual clinical validation
+Case studies: Pneumonia that turns septic; Heart failure that tips over; New diabetes in DKA,ngn:cs-heart-failure-5,01d239b77e,Heart failure that tips over · item 5 · Ordered response · Take action,Requires individual clinical validation
+Case studies: Pneumonia that turns septic; Heart failure that tips over; New diabetes in DKA,ngn:cs-heart-failure-6,621e49dd72,Heart failure that tips over · item 6 · Highlight · Evaluate outcomes,Requires individual clinical validation
+Case studies: Pneumonia that turns septic; Heart failure that tips over; New diabetes in DKA,ngn:cs-dka-1,7eb6f8a141,New diabetes in DKA · item 1 · Highlight · Recognize cues,Requires individual clinical validation
+Case studies: Pneumonia that turns septic; Heart failure that tips over; New diabetes in DKA,ngn:cs-dka-2,f6e2ca5749,New diabetes in DKA · item 2 · Drop-down · Analyze cues,Requires individual clinical validation
+Case studies: Pneumonia that turns septic; Heart failure that tips over; New diabetes in DKA,ngn:cs-dka-3,cfa3bed697,New diabetes in DKA · item 3 · Matrix · Prioritize hypotheses,Requires individual clinical validation
+Case studies: Pneumonia that turns septic; Heart failure that tips over; New diabetes in DKA,ngn:cs-dka-4,60ea941622,New diabetes in DKA · item 4 · Matrix · Generate solutions,Requires individual clinical validation
+Case studies: Pneumonia that turns septic; Heart failure that tips over; New diabetes in DKA,ngn:cs-dka-5,f4b3ce13a3,New diabetes in DKA · item 5 · Select all · Take action,Requires individual clinical validation
+Case studies: Pneumonia that turns septic; Heart failure that tips over; New diabetes in DKA,ngn:cs-dka-6,3b0e986abc,New diabetes in DKA · item 6 · Matrix · Evaluate outcomes,Requires individual clinical validation
+Case studies: Hip replacement with a clot that travels; Variceal bleed in cirrhosis; Stroke alert in the ED,ngn:cs-hip-pe-1,afe93480c0,Hip replacement with a clot that travels · item 1 · Highlight · Recognize cues,Requires individual clinical validation
+Case studies: Hip replacement with a clot that travels; Variceal bleed in cirrhosis; Stroke alert in the ED,ngn:cs-hip-pe-2,1f3953821a,Hip replacement with a clot that travels · item 2 · Matrix · Analyze cues,Requires individual clinical validation
+Case studies: Hip replacement with a clot that travels; Variceal bleed in cirrhosis; Stroke alert in the ED,ngn:cs-hip-pe-3,083d9143ce,Hip replacement with a clot that travels · item 3 · Drop-down · Prioritize hypotheses,Requires individual clinical validation
+Case studies: Hip replacement with a clot that travels; Variceal bleed in cirrhosis; Stroke alert in the ED,ngn:cs-hip-pe-4,45bb78ddfd,Hip replacement with a clot that travels · item 4 · Select all · Generate solutions,Requires individual clinical validation
+Case studies: Hip replacement with a clot that travels; Variceal bleed in cirrhosis; Stroke alert in the ED,ngn:cs-hip-pe-5,5aced0457b,Hip replacement with a clot that travels · item 5 · Ordered response · Take action,Requires individual clinical validation
+Case studies: Hip replacement with a clot that travels; Variceal bleed in cirrhosis; Stroke alert in the ED,ngn:cs-hip-pe-6,d56f426e5c,Hip replacement with a clot that travels · item 6 · Matrix · Evaluate outcomes,Requires individual clinical validation
+Case studies: Hip replacement with a clot that travels; Variceal bleed in cirrhosis; Stroke alert in the ED,ngn:cs-gi-bleed-1,4bbc404439,Variceal bleed in cirrhosis · item 1 · Highlight · Recognize cues,Requires individual clinical validation
+Case studies: Hip replacement with a clot that travels; Variceal bleed in cirrhosis; Stroke alert in the ED,ngn:cs-gi-bleed-2,1042289e82,Variceal bleed in cirrhosis · item 2 · Matrix · Analyze cues,Requires individual clinical validation
+Case studies: Hip replacement with a clot that travels; Variceal bleed in cirrhosis; Stroke alert in the ED,ngn:cs-gi-bleed-3,0410e39f29,Variceal bleed in cirrhosis · item 3 · Drop-down · Prioritize hypotheses,Requires individual clinical validation
+Case studies: Hip replacement with a clot that travels; Variceal bleed in cirrhosis; Stroke alert in the ED,ngn:cs-gi-bleed-4,f8782d7010,Variceal bleed in cirrhosis · item 4 · Select all · Generate solutions,Requires individual clinical validation
+Case studies: Hip replacement with a clot that travels; Variceal bleed in cirrhosis; Stroke alert in the ED,ngn:cs-gi-bleed-5,99e81c97aa,Variceal bleed in cirrhosis · item 5 · Matrix · Take action,Requires individual clinical validation
+Case studies: Hip replacement with a clot that travels; Variceal bleed in cirrhosis; Stroke alert in the ED,ngn:cs-gi-bleed-6,61ac5bb607,Variceal bleed in cirrhosis · item 6 · Highlight · Evaluate outcomes,Requires individual clinical validation
+Case studies: Hip replacement with a clot that travels; Variceal bleed in cirrhosis; Stroke alert in the ED,ngn:cs-stroke-1,c79ab00aa0,Stroke alert in the ED · item 1 · Select all · Recognize cues,Requires individual clinical validation
+Case studies: Hip replacement with a clot that travels; Variceal bleed in cirrhosis; Stroke alert in the ED,ngn:cs-stroke-2,56e1536481,Stroke alert in the ED · item 2 · Drop-down · Analyze cues,Requires individual clinical validation
+Case studies: Hip replacement with a clot that travels; Variceal bleed in cirrhosis; Stroke alert in the ED,ngn:cs-stroke-3,40c73bd553,Stroke alert in the ED · item 3 · Matrix · Prioritize hypotheses,Requires individual clinical validation
+Case studies: Hip replacement with a clot that travels; Variceal bleed in cirrhosis; Stroke alert in the ED,ngn:cs-stroke-4,3f65d32f6c,Stroke alert in the ED · item 4 · Select all · Generate solutions,Requires individual clinical validation
+Case studies: Hip replacement with a clot that travels; Variceal bleed in cirrhosis; Stroke alert in the ED,ngn:cs-stroke-5,a58676ba3c,Stroke alert in the ED · item 5 · Ordered response · Take action,Requires individual clinical validation
+Case studies: Hip replacement with a clot that travels; Variceal bleed in cirrhosis; Stroke alert in the ED,ngn:cs-stroke-6,ed0144e66d,Stroke alert in the ED · item 6 · Highlight · Evaluate outcomes,Requires individual clinical validation
+Case studies: Preeclampsia that turns severe; Infant with gastroenteritis and dehydration; House fire with inhalation injury,ngn:cs-preeclampsia-1,547dd574b0,Preeclampsia that turns severe · item 1 · Highlight · Recognize cues,Requires individual clinical validation
+Case studies: Preeclampsia that turns severe; Infant with gastroenteritis and dehydration; House fire with inhalation injury,ngn:cs-preeclampsia-2,d0251c7e1c,Preeclampsia that turns severe · item 2 · Matrix · Analyze cues,Requires individual clinical validation
+Case studies: Preeclampsia that turns severe; Infant with gastroenteritis and dehydration; House fire with inhalation injury,ngn:cs-preeclampsia-3,d58c01c5f5,Preeclampsia that turns severe · item 3 · Drop-down · Prioritize hypotheses,Requires individual clinical validation
+Case studies: Preeclampsia that turns severe; Infant with gastroenteritis and dehydration; House fire with inhalation injury,ngn:cs-preeclampsia-4,f21a9ef85b,Preeclampsia that turns severe · item 4 · Select all · Generate solutions,Requires individual clinical validation
+Case studies: Preeclampsia that turns severe; Infant with gastroenteritis and dehydration; House fire with inhalation injury,ngn:cs-preeclampsia-5,a7328d829f,Preeclampsia that turns severe · item 5 · Ordered response · Take action,Requires individual clinical validation
+Case studies: Preeclampsia that turns severe; Infant with gastroenteritis and dehydration; House fire with inhalation injury,ngn:cs-preeclampsia-6,a904c8e659,Preeclampsia that turns severe · item 6 · Matrix · Evaluate outcomes,Requires individual clinical validation
+Case studies: Preeclampsia that turns severe; Infant with gastroenteritis and dehydration; House fire with inhalation injury,ngn:cs-infant-dehydration-1,06b0552911,Infant with gastroenteritis and dehydration · item 1 · Select all · Recognize cues,Requires individual clinical validation
+Case studies: Preeclampsia that turns severe; Infant with gastroenteritis and dehydration; House fire with inhalation injury,ngn:cs-infant-dehydration-2,77b5d42716,Infant with gastroenteritis and dehydration · item 2 · Drop-down · Analyze cues,Requires individual clinical validation
+Case studies: Preeclampsia that turns severe; Infant with gastroenteritis and dehydration; House fire with inhalation injury,ngn:cs-infant-dehydration-3,3938456018,Infant with gastroenteritis and dehydration · item 3 · Matrix · Prioritize hypotheses,Requires individual clinical validation
+Case studies: Preeclampsia that turns severe; Infant with gastroenteritis and dehydration; House fire with inhalation injury,ngn:cs-infant-dehydration-4,58fc116246,Infant with gastroenteritis and dehydration · item 4 · Matrix · Generate solutions,Requires individual clinical validation
+Case studies: Preeclampsia that turns severe; Infant with gastroenteritis and dehydration; House fire with inhalation injury,ngn:cs-infant-dehydration-5,e5b51272b0,Infant with gastroenteritis and dehydration · item 5 · Select all · Take action,Requires individual clinical validation
+Case studies: Preeclampsia that turns severe; Infant with gastroenteritis and dehydration; House fire with inhalation injury,ngn:cs-infant-dehydration-6,35cee419de,Infant with gastroenteritis and dehydration · item 6 · Matrix · Evaluate outcomes,Requires individual clinical validation
+Case studies: Preeclampsia that turns severe; Infant with gastroenteritis and dehydration; House fire with inhalation injury,ngn:cs-burns-1,8080bec40e,House fire with inhalation injury · item 1 · Highlight · Recognize cues,Requires individual clinical validation
+Case studies: Preeclampsia that turns severe; Infant with gastroenteritis and dehydration; House fire with inhalation injury,ngn:cs-burns-2,ff65324d78,House fire with inhalation injury · item 2 · Drop-down · Analyze cues,Requires individual clinical validation
+Case studies: Preeclampsia that turns severe; Infant with gastroenteritis and dehydration; House fire with inhalation injury,ngn:cs-burns-3,b977b17a96,House fire with inhalation injury · item 3 · Matrix · Prioritize hypotheses,Requires individual clinical validation
+Case studies: Preeclampsia that turns severe; Infant with gastroenteritis and dehydration; House fire with inhalation injury,ngn:cs-burns-4,2f19113a9d,House fire with inhalation injury · item 4 · Matrix · Generate solutions,Requires individual clinical validation
+Case studies: Preeclampsia that turns severe; Infant with gastroenteritis and dehydration; House fire with inhalation injury,ngn:cs-burns-5,797d93a901,House fire with inhalation injury · item 5 · Select all · Take action,Requires individual clinical validation
+Case studies: Preeclampsia that turns severe; Infant with gastroenteritis and dehydration; House fire with inhalation injury,ngn:cs-burns-6,2709f296b6,House fire with inhalation injury · item 6 · Highlight · Evaluate outcomes,Requires individual clinical validation
+Case studies: Ankle fracture that turns into alcohol withdrawal; Stomach bug that ends in hyperkalemia; New antibiotic that triggers serotonin syndrome,ngn:cs-alcohol-withdrawal-1,bc06aa6c66,Ankle fracture that turns into alcohol withdrawal · item 1 · Highlight · Recognize cues,Requires individual clinical validation
+Case studies: Ankle fracture that turns into alcohol withdrawal; Stomach bug that ends in hyperkalemia; New antibiotic that triggers serotonin syndrome,ngn:cs-alcohol-withdrawal-2,c1a548e861,Ankle fracture that turns into alcohol withdrawal · item 2 · Matrix · Analyze cues,Requires individual clinical validation
+Case studies: Ankle fracture that turns into alcohol withdrawal; Stomach bug that ends in hyperkalemia; New antibiotic that triggers serotonin syndrome,ngn:cs-alcohol-withdrawal-3,9ba2ca09b6,Ankle fracture that turns into alcohol withdrawal · item 3 · Drop-down · Prioritize hypotheses,Requires individual clinical validation
+Case studies: Ankle fracture that turns into alcohol withdrawal; Stomach bug that ends in hyperkalemia; New antibiotic that triggers serotonin syndrome,ngn:cs-alcohol-withdrawal-4,afd7c7859d,Ankle fracture that turns into alcohol withdrawal · item 4 · Select all · Generate solutions,Requires individual clinical validation
+Case studies: Ankle fracture that turns into alcohol withdrawal; Stomach bug that ends in hyperkalemia; New antibiotic that triggers serotonin syndrome,ngn:cs-alcohol-withdrawal-5,fad52a7c98,Ankle fracture that turns into alcohol withdrawal · item 5 · Matrix · Take action,Requires individual clinical validation
+Case studies: Ankle fracture that turns into alcohol withdrawal; Stomach bug that ends in hyperkalemia; New antibiotic that triggers serotonin syndrome,ngn:cs-alcohol-withdrawal-6,c06cd57141,Ankle fracture that turns into alcohol withdrawal · item 6 · Matrix · Evaluate outcomes,Requires individual clinical validation
+Case studies: Ankle fracture that turns into alcohol withdrawal; Stomach bug that ends in hyperkalemia; New antibiotic that triggers serotonin syndrome,ngn:cs-aki-hyperkalemia-1,283db08e1f,Stomach bug that ends in hyperkalemia · item 1 · Select all · Recognize cues,Requires individual clinical validation
+Case studies: Ankle fracture that turns into alcohol withdrawal; Stomach bug that ends in hyperkalemia; New antibiotic that triggers serotonin syndrome,ngn:cs-aki-hyperkalemia-2,dea9a04b44,Stomach bug that ends in hyperkalemia · item 2 · Drop-down · Analyze cues,Requires individual clinical validation
+Case studies: Ankle fracture that turns into alcohol withdrawal; Stomach bug that ends in hyperkalemia; New antibiotic that triggers serotonin syndrome,ngn:cs-aki-hyperkalemia-3,6b0363b1fb,Stomach bug that ends in hyperkalemia · item 3 · Matrix · Prioritize hypotheses,Requires individual clinical validation
+Case studies: Ankle fracture that turns into alcohol withdrawal; Stomach bug that ends in hyperkalemia; New antibiotic that triggers serotonin syndrome,ngn:cs-aki-hyperkalemia-4,5baa588b23,Stomach bug that ends in hyperkalemia · item 4 · Matrix · Generate solutions,Requires individual clinical validation
+Case studies: Ankle fracture that turns into alcohol withdrawal; Stomach bug that ends in hyperkalemia; New antibiotic that triggers serotonin syndrome,ngn:cs-aki-hyperkalemia-5,e40d0edfdc,Stomach bug that ends in hyperkalemia · item 5 · Ordered response · Take action,Requires individual clinical validation
+Case studies: Ankle fracture that turns into alcohol withdrawal; Stomach bug that ends in hyperkalemia; New antibiotic that triggers serotonin syndrome,ngn:cs-aki-hyperkalemia-6,2961efe323,Stomach bug that ends in hyperkalemia · item 6 · Highlight · Evaluate outcomes,Requires individual clinical validation
+Case studies: Ankle fracture that turns into alcohol withdrawal; Stomach bug that ends in hyperkalemia; New antibiotic that triggers serotonin syndrome,ngn:cs-serotonin-1,5ffba050c6,New antibiotic that triggers serotonin syndrome · item 1 · Highlight · Recognize cues,Requires individual clinical validation
+Case studies: Ankle fracture that turns into alcohol withdrawal; Stomach bug that ends in hyperkalemia; New antibiotic that triggers serotonin syndrome,ngn:cs-serotonin-2,bc6a788e74,New antibiotic that triggers serotonin syndrome · item 2 · Matrix · Analyze cues,Requires individual clinical validation
+Case studies: Ankle fracture that turns into alcohol withdrawal; Stomach bug that ends in hyperkalemia; New antibiotic that triggers serotonin syndrome,ngn:cs-serotonin-3,5dcf8109c6,New antibiotic that triggers serotonin syndrome · item 3 · Drop-down · Prioritize hypotheses,Requires individual clinical validation
+Case studies: Ankle fracture that turns into alcohol withdrawal; Stomach bug that ends in hyperkalemia; New antibiotic that triggers serotonin syndrome,ngn:cs-serotonin-4,8af7db3856,New antibiotic that triggers serotonin syndrome · item 4 · Matrix · Generate solutions,Requires individual clinical validation
+Case studies: Ankle fracture that turns into alcohol withdrawal; Stomach bug that ends in hyperkalemia; New antibiotic that triggers serotonin syndrome,ngn:cs-serotonin-5,9fab676a4f,New antibiotic that triggers serotonin syndrome · item 5 · Select all · Take action,Requires individual clinical validation
+Case studies: Ankle fracture that turns into alcohol withdrawal; Stomach bug that ends in hyperkalemia; New antibiotic that triggers serotonin syndrome,ngn:cs-serotonin-6,bc306a68fe,New antibiotic that triggers serotonin syndrome · item 6 · Highlight · Evaluate outcomes,Requires individual clinical validation
+Case studies: COPD flare with pneumonia; Bleeding after a hysterectomy; Head injury after a motorcycle crash,ngn:cs-copd-1,4249267535,COPD flare with pneumonia · item 1 · Highlight · Recognize cues,Requires individual clinical validation
+Case studies: COPD flare with pneumonia; Bleeding after a hysterectomy; Head injury after a motorcycle crash,ngn:cs-copd-2,37ec5fc285,COPD flare with pneumonia · item 2 · Drop-down · Analyze cues,Requires individual clinical validation
+Case studies: COPD flare with pneumonia; Bleeding after a hysterectomy; Head injury after a motorcycle crash,ngn:cs-copd-3,924298e607,COPD flare with pneumonia · item 3 · Select all · Prioritize hypotheses,Requires individual clinical validation
+Case studies: COPD flare with pneumonia; Bleeding after a hysterectomy; Head injury after a motorcycle crash,ngn:cs-copd-4,f9ec3fb8c0,COPD flare with pneumonia · item 4 · Matrix · Generate solutions,Requires individual clinical validation
+Case studies: COPD flare with pneumonia; Bleeding after a hysterectomy; Head injury after a motorcycle crash,ngn:cs-copd-5,361174069c,COPD flare with pneumonia · item 5 · Select all · Take action,Requires individual clinical validation
+Case studies: COPD flare with pneumonia; Bleeding after a hysterectomy; Head injury after a motorcycle crash,ngn:cs-copd-6,5228ac76bf,COPD flare with pneumonia · item 6 · Matrix · Evaluate outcomes,Requires individual clinical validation
+Case studies: COPD flare with pneumonia; Bleeding after a hysterectomy; Head injury after a motorcycle crash,ngn:cs-hemorrhage-1,599402e96d,Bleeding after a hysterectomy · item 1 · Matrix · Recognize cues,Requires individual clinical validation
+Case studies: COPD flare with pneumonia; Bleeding after a hysterectomy; Head injury after a motorcycle crash,ngn:cs-hemorrhage-2,56ed63fe59,Bleeding after a hysterectomy · item 2 · Select all · Analyze cues,Requires individual clinical validation
+Case studies: COPD flare with pneumonia; Bleeding after a hysterectomy; Head injury after a motorcycle crash,ngn:cs-hemorrhage-3,975fdb867d,Bleeding after a hysterectomy · item 3 · Drop-down · Prioritize hypotheses,Requires individual clinical validation
+Case studies: COPD flare with pneumonia; Bleeding after a hysterectomy; Head injury after a motorcycle crash,ngn:cs-hemorrhage-4,64620da62f,Bleeding after a hysterectomy · item 4 · Matrix · Generate solutions,Requires individual clinical validation
+Case studies: COPD flare with pneumonia; Bleeding after a hysterectomy; Head injury after a motorcycle crash,ngn:cs-hemorrhage-5,0024996eb0,Bleeding after a hysterectomy · item 5 · Select all · Take action,Requires individual clinical validation
+Case studies: COPD flare with pneumonia; Bleeding after a hysterectomy; Head injury after a motorcycle crash,ngn:cs-hemorrhage-6,88ad4eb557,Bleeding after a hysterectomy · item 6 · Highlight · Evaluate outcomes,Requires individual clinical validation
+Case studies: COPD flare with pneumonia; Bleeding after a hysterectomy; Head injury after a motorcycle crash,ngn:cs-tbi-1,eeb698e527,Head injury after a motorcycle crash · item 1 · Highlight · Recognize cues,Requires individual clinical validation
+Case studies: COPD flare with pneumonia; Bleeding after a hysterectomy; Head injury after a motorcycle crash,ngn:cs-tbi-2,e358831188,Head injury after a motorcycle crash · item 2 · Matrix · Analyze cues,Requires individual clinical validation
+Case studies: COPD flare with pneumonia; Bleeding after a hysterectomy; Head injury after a motorcycle crash,ngn:cs-tbi-3,af4c6d5c41,Head injury after a motorcycle crash · item 3 · Drop-down · Prioritize hypotheses,Requires individual clinical validation
+Case studies: COPD flare with pneumonia; Bleeding after a hysterectomy; Head injury after a motorcycle crash,ngn:cs-tbi-4,7129bb5103,Head injury after a motorcycle crash · item 4 · Select all · Generate solutions,Requires individual clinical validation
+Case studies: COPD flare with pneumonia; Bleeding after a hysterectomy; Head injury after a motorcycle crash,ngn:cs-tbi-5,23b161fa59,Head injury after a motorcycle crash · item 5 · Matrix · Take action,Requires individual clinical validation
+Case studies: COPD flare with pneumonia; Bleeding after a hysterectomy; Head injury after a motorcycle crash,ngn:cs-tbi-6,e144a33441,Head injury after a motorcycle crash · item 6 · Select all · Evaluate outcomes,Requires individual clinical validation
+Case studies: Placental abruption at 34 weeks; Preterm labor at 31 weeks; Bacterial meningitis in a preschooler,ngn:cs-abruption-1,25272f912d,Placental abruption at 34 weeks · item 1 · Highlight · Recognize cues,Requires individual clinical validation
+Case studies: Placental abruption at 34 weeks; Preterm labor at 31 weeks; Bacterial meningitis in a preschooler,ngn:cs-abruption-2,5170ef5ac0,Placental abruption at 34 weeks · item 2 · Matrix · Analyze cues,Requires individual clinical validation
+Case studies: Placental abruption at 34 weeks; Preterm labor at 31 weeks; Bacterial meningitis in a preschooler,ngn:cs-abruption-3,1fea08ff5e,Placental abruption at 34 weeks · item 3 · Drop-down · Prioritize hypotheses,Requires individual clinical validation
+Case studies: Placental abruption at 34 weeks; Preterm labor at 31 weeks; Bacterial meningitis in a preschooler,ngn:cs-abruption-4,c7e0e8386f,Placental abruption at 34 weeks · item 4 · Select all · Generate solutions,Requires individual clinical validation
+Case studies: Placental abruption at 34 weeks; Preterm labor at 31 weeks; Bacterial meningitis in a preschooler,ngn:cs-abruption-5,10651f7191,Placental abruption at 34 weeks · item 5 · Matrix · Take action,Requires individual clinical validation
+Case studies: Placental abruption at 34 weeks; Preterm labor at 31 weeks; Bacterial meningitis in a preschooler,ngn:cs-abruption-6,a0a8b187bc,Placental abruption at 34 weeks · item 6 · Select all · Evaluate outcomes,Requires individual clinical validation
+Case studies: Placental abruption at 34 weeks; Preterm labor at 31 weeks; Bacterial meningitis in a preschooler,ngn:cs-preterm-1,0a0f8b013b,Preterm labor at 31 weeks · item 1 · Highlight · Recognize cues,Requires individual clinical validation
+Case studies: Placental abruption at 34 weeks; Preterm labor at 31 weeks; Bacterial meningitis in a preschooler,ngn:cs-preterm-2,30afd47836,Preterm labor at 31 weeks · item 2 · Matrix · Analyze cues,Requires individual clinical validation
+Case studies: Placental abruption at 34 weeks; Preterm labor at 31 weeks; Bacterial meningitis in a preschooler,ngn:cs-preterm-3,7088198c8a,Preterm labor at 31 weeks · item 3 · Drop-down · Prioritize hypotheses,Requires individual clinical validation
+Case studies: Placental abruption at 34 weeks; Preterm labor at 31 weeks; Bacterial meningitis in a preschooler,ngn:cs-preterm-4,e6e13c127b,Preterm labor at 31 weeks · item 4 · Select all · Generate solutions,Requires individual clinical validation
+Case studies: Placental abruption at 34 weeks; Preterm labor at 31 weeks; Bacterial meningitis in a preschooler,ngn:cs-preterm-5,cdc1856565,Preterm labor at 31 weeks · item 5 · Matrix · Take action,Requires individual clinical validation
+Case studies: Placental abruption at 34 weeks; Preterm labor at 31 weeks; Bacterial meningitis in a preschooler,ngn:cs-preterm-6,9e31560b62,Preterm labor at 31 weeks · item 6 · Matrix · Evaluate outcomes,Requires individual clinical validation
+Case studies: Placental abruption at 34 weeks; Preterm labor at 31 weeks; Bacterial meningitis in a preschooler,ngn:cs-meningitis-1,48bd200f87,Bacterial meningitis in a preschooler · item 1 · Highlight · Recognize cues,Requires individual clinical validation
+Case studies: Placental abruption at 34 weeks; Preterm labor at 31 weeks; Bacterial meningitis in a preschooler,ngn:cs-meningitis-2,57e6951154,Bacterial meningitis in a preschooler · item 2 · Matrix · Analyze cues,Requires individual clinical validation
+Case studies: Placental abruption at 34 weeks; Preterm labor at 31 weeks; Bacterial meningitis in a preschooler,ngn:cs-meningitis-3,50041d3fa6,Bacterial meningitis in a preschooler · item 3 · Drop-down · Prioritize hypotheses,Requires individual clinical validation
+Case studies: Placental abruption at 34 weeks; Preterm labor at 31 weeks; Bacterial meningitis in a preschooler,ngn:cs-meningitis-4,92f51b0aa3,Bacterial meningitis in a preschooler · item 4 · Select all · Generate solutions,Requires individual clinical validation
+Case studies: Placental abruption at 34 weeks; Preterm labor at 31 weeks; Bacterial meningitis in a preschooler,ngn:cs-meningitis-5,b78b7efc9a,Bacterial meningitis in a preschooler · item 5 · Matrix · Take action,Requires individual clinical validation
+Case studies: Placental abruption at 34 weeks; Preterm labor at 31 weeks; Bacterial meningitis in a preschooler,ngn:cs-meningitis-6,144d442a80,Bacterial meningitis in a preschooler · item 6 · Matrix · Evaluate outcomes,Requires individual clinical validation
+Case studies: Fever and rigidity on haloperidol,ngn:cs-nms-1,253c74b34b,Fever and rigidity on haloperidol · item 1 · Highlight · Recognize cues,Requires individual clinical validation
+Case studies: Fever and rigidity on haloperidol,ngn:cs-nms-2,e2eadaed25,Fever and rigidity on haloperidol · item 2 · Matrix · Analyze cues,Requires individual clinical validation
+Case studies: Fever and rigidity on haloperidol,ngn:cs-nms-3,6367fb9019,Fever and rigidity on haloperidol · item 3 · Drop-down · Prioritize hypotheses,Requires individual clinical validation
+Case studies: Fever and rigidity on haloperidol,ngn:cs-nms-4,ffc3eb58b7,Fever and rigidity on haloperidol · item 4 · Select all · Generate solutions,Requires individual clinical validation
+Case studies: Fever and rigidity on haloperidol,ngn:cs-nms-5,9c032e1d4a,Fever and rigidity on haloperidol · item 5 · Matrix · Take action,Requires individual clinical validation
+Case studies: Fever and rigidity on haloperidol,ngn:cs-nms-6,cc31b019ff,Fever and rigidity on haloperidol · item 6 · Drop-down · Evaluate outcomes,Requires individual clinical validation

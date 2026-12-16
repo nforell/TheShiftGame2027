@@ -28,7 +28,7 @@ export function recordContinuity(debrief) {
 export function continuityHome() {
   const h = G.prof.continuity;
   if (!h?.shifts) return '';
-  const patients = Object.values(h.patients).sort((a,b) => b.at-a.at).slice(0,4);
+  const patients = Object.entries(h.patients).map(([key,p]) => ({...p, caseId:key.split('/')[0]})).sort((a,b) => b.at-a.at);
   const chapter = h.shifts < 3 ? 'Finding your feet' : h.shifts < 7 ? 'Part of the team' : 'A familiar face';
   const next = h.shifts < 3 ? 3 : h.shifts < 7 ? 7 : Math.ceil((h.shifts+1)/5)*5;
   return `<section class="h2-sec continuity"><h2>Your life on the ward</h2>
@@ -37,7 +37,7 @@ export function continuityHome() {
     <p>${h.shifts < 3 ? 'Your first few shifts are about getting to know the unit.' : h.shifts < 7 ? 'The faces and routines are becoming familiar.' : 'You have a growing history of care to look back on.'}</p>
     <details><summary>Your team</summary>${Object.values(h.team || {}).map(t => `<article><b>${esc(t.name)}</b><p>${t.shifts} shifts together · ${t.tasks} delegated tasks completed</p><small>${t.tasks >= 5 ? 'An established working partnership' : 'Getting used to working together'}</small></article>`).join('')}</details>
     <details><summary>People you cared for</summary><p class="muted">From your latest completed attempts. Replaying a shift starts its original scenario.</p>
-    ${patients.map(p => `<article><b>${esc(p.name)}</b><small>${p.visits} completed ${p.visits===1?'shift':'shifts'} together</small><p>${esc(p.title)}</p><p>${esc(p.story || p.text)}</p></article>`).join('')}</details>
+    ${patients.map(p => `<article><b>${esc(p.name)}</b><small>${p.visits} completed ${p.visits===1?'shift':'shifts'} together</small><p>${esc(p.title)}</p><p>${esc(p.story || p.text)}</p><button class="btn" data-act="pick-case" data-id="${esc(p.caseId)}">Revisit this shift</button></article>`).join('')}</details>
   </section>`;
 }
 export function continuityRoom(pid) {

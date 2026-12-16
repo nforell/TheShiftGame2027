@@ -4,6 +4,7 @@ Usage: python tests/run_all.py   (needs: pip install playwright; playwright inst
 import subprocess, sys, json, pathlib, concurrent.futures as cf
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 subprocess.run([sys.executable, str(ROOT / 'build.py')], check=True, stdout=subprocess.DEVNULL)
+subprocess.run(['node', str(ROOT / 'tests' / 'clinical_audit.cjs')], check=True)
 CASES = ['medsurg-4w-1', 'medsurg-4w-2', 'medsurg-4w-3', 'stepdown-6e-1', 'icu-3w-1', 'ed-podb-1', 'ld-2s-1', 'ob-2n-1', 'psych-3e-1', 'psych-4n-1', 'peds-5s-1']
 jobs = [(c, w, 'light') for c in CASES for w in (390, 1280)] + [('psych-3e-1', 390, 'dark'), ('psych-4n-1', 1280, 'dark'), ('peds-5s-1', 1280, 'dark'), ('stepdown-6e-1', 390, 'dark'), ('ed-podb-1', 390, 'dark'), ('icu-3w-1', 1280, 'dark'), ('ld-2s-1', 390, 'dark'), ('ob-2n-1', 1280, 'dark'), ('medsurg-4w-2', 768, 'light')]
 def run(j):
@@ -26,7 +27,7 @@ if r.returncode:
     bad += 1
     print('::error title=soak.py::' + (r.stderr.strip().splitlines() or r.stdout.strip().splitlines() or ['failed'])[-1][:300])
 # Analytics, feedback and signup end to end; then the installable app and offline play.
-for extra in ('drills.py', 'trust.py', 'telemetry.py', 'robust.py', 'safari.py', 'sbar_done.py', 'pwa.py', 'cloud.py', 'email_link.py', 'review.py', 'guide.py', 'law.py', 'teen.py', 'stepdown.py', 'ob.py', 'ed.py', 'ngn.py', 'teach.py', 'pack.py', 'clarity.py', 'restraint.py', 'pacing.py', 'terms.py', 'orient.py', 'errors.py', 'practice.py', 'icu.py', 'ld.py', 'playtest.py', 'round3.py', 'debrief_truth.py', 'loop.py'):
+for extra in ('history_merge.py', 'continuity.py', 'interaction.py', 'ward_motion.py', 'drills.py', 'trust.py', 'telemetry.py', 'robust.py', 'safari.py', 'sbar_done.py', 'pwa.py', 'cloud.py', 'email_link.py', 'review.py', 'guide.py', 'law.py', 'teen.py', 'stepdown.py', 'ob.py', 'ed.py', 'ngn.py', 'teach.py', 'pack.py', 'clarity.py', 'restraint.py', 'pacing.py', 'terms.py', 'orient.py', 'errors.py', 'practice.py', 'icu.py', 'ld.py', 'playtest.py', 'round3.py', 'debrief_truth.py', 'loop.py'):
     r = subprocess.run([sys.executable, str(ROOT / 'tests' / extra)], capture_output=True, text=True)
     print((r.stdout.strip().splitlines() or [r.stderr.strip()[-300:]])[-1])
     if r.returncode:

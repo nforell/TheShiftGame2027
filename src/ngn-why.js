@@ -65,7 +65,7 @@ window.Shift.ngnWhy = {
  },
  "ms2-hl": {
   "parts": [
-   "Yes: Tripling the oxygen in a known CO2 retainer is a red flag; high oxygen can raise CO2 by blunting respiratory drive and worsening ventilation-perfusion mismatch.",
+   "Yes: Tripling the oxygen in a known CO2 retainer is a red flag; high oxygen can raise CO2 through worsening ventilation-perfusion mismatch and the Haldane effect.",
    "Yes: 97% is above her target of 88 to 92%; in COPD a high saturation can mean too much oxygen, so titrate down and assess her CO2.",
    "Yes: New difficulty rousing is a change in level of consciousness consistent with rising CO2; it needs immediate assessment and likely a blood gas.",
    "No: Pursed-lip breathing is a compensatory technique COPD clients use to keep airways open longer; it is expected baseline behavior.",

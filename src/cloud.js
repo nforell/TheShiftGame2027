@@ -111,6 +111,27 @@
       const days = [...new Set([].concat(da.days || [], db.days || []))].sort().slice(-120), mx = (k) => { const o = Object.assign({}, da[k] || {}); Object.entries(db[k] || {}).forEach(([x, v]) => { o[x] = Math.max(o[x] || 0, v); }); return o; };
       out.drills = { cards, days, rounds: mx('rounds'), best: mx('best') };
     }
+    // Preserve the latest outcome for every patient across both devices.
+    // Legacy counters have no event IDs, so use maxima to avoid counting synced copies twice.
+    if (a.continuity || b.continuity) {
+      const ca = a.continuity || {}, cb = b.continuity || {};
+      const latest = (h) => Math.max(0, ...Object.values(h.patients || {}).map(p => p.at || 0));
+      const history = Object.assign({}, latest(cb) > latest(ca) ? cb : ca);
+      history.shifts = Math.max(ca.shifts || 0, cb.shifts || 0);
+      history.patients = {}; history.team = {};
+      for (const source of [ca, cb]) {
+        Object.entries(source.patients || {}).forEach(([key, patient]) => {
+          const prev = history.patients[key];
+          history.patients[key] = Object.assign({}, !prev || (patient.at || 0) > (prev.at || 0) ? patient : prev,
+            { visits: Math.max(prev?.visits || 0, patient.visits || 0) });
+        });
+        Object.entries(source.team || {}).forEach(([key, person]) => {
+          const prev = history.team[key] || {};
+          history.team[key] = Object.assign({}, person, { shifts: Math.max(prev.shifts || 0, person.shifts || 0), tasks: Math.max(prev.tasks || 0, person.tasks || 0) });
+        });
+      }
+      out.continuity = history;
+    }
     return out;
   }
   const empty = (p) => !p || (!(p.runs || []).length && !(p.xp || 0) && !Object.keys((p.drills && p.drills.cards) || {}).length);

@@ -64,7 +64,7 @@
         id: 'titrate', label: 'Turn oxygen down to her 88–92% goal (2 L)', cost: 1, avail: (s, P) => P.o2 > 2 && !P.bipap,
         run(s, P, A) {
           P.o2 = 2; P.o2Fixed = s.t;
-          A.judge('421-titrate', 'safety', P.co2 < 62 ? 2 : 1, 'You turned Mrs. Kowalski\'s oxygen back to her 88–92% target.', 'In chronic CO₂ retainers, high-flow oxygen blunts the drive to breathe and worsens V/Q mismatch. A sat of 98% isn\'t a win for her; it\'s a warning. The order sets the target, not the highest number possible.', '421');
+          A.judge('421-titrate', 'safety', P.co2 < 62 ? 2 : 1, 'You turned Mrs. Kowalski\'s oxygen back to her 88–92% target.', 'Excess oxygen can worsen hypercapnia through V/Q mismatch and the Haldane effect, with variable changes in ventilation. Treat hypoxemia and titrate to the prescribed target. A sat of 98% isn\'t a win for her; it\'s a warning. The order sets the target, not the highest number possible.', '421');
           return 'Flowmeter back to 2 L. Her sat drifts from 98% down toward 91%. Now reassess how awake she is.';
         },
       },
@@ -246,8 +246,8 @@
         id: 'dex', label: 'Change IV fluid to D5 ½NS + 20 KCl (ordered for 16:00)', cost: 3, avail: (s, P) => s.t >= 50 && P.dexAt === null,
         run(s, P, A) {
           P.dexAt = s.t;
-          if (P.thiaAt === null) A.judge('423-dex', 'meds', -2, 'You started dextrose fluid before Mr. Tran\'s thiamine.', 'In heavy drinkers, thiamine stores run low, and glucose metabolism burns through what\'s left. Giving thiamine before a scheduled dextrose infusion protects against Wernicke\'s encephalopathy (confusion, ataxia, eye movement problems). The one exception: never delay glucose for a patient who is hypoglycemic. Give both.', '423');
-          else A.judge('423-dex', 'meds', 1, 'You gave thiamine before switching Mr. Tran to dextrose fluid.', 'Glucose metabolism burns thiamine. Replacing it first protects against Wernicke\'s encephalopathy.', '423');
+          if (P.thiaAt === null) A.judge('423-dex', 'meds', -2, 'You started dextrose fluid before Mr. Tran\'s thiamine.', 'This scheduled fluid order specifies thiamine first. Follow or clarify the order. ASAM permits glucose and thiamine in either order or concurrently, so this is an order-sequence issue, not proof that one glucose dose causes Wernicke encephalopathy. Never delay urgent glucose.', '423');
+          else A.judge('423-dex', 'meds', 1, 'You gave thiamine before switching Mr. Tran to dextrose fluid.', 'You followed the scheduled fluid order and provided thiamine. Give thiamine promptly in patients at risk, but never delay urgent glucose.', '423');
           return 'D5 ½NS with 20 mEq KCl running at 150 mL/h.';
         },
       },
@@ -267,7 +267,7 @@
     meds: [
       {
         id: '423-thia', name: 'Thiamine', dose: '100 mg', route: 'IV', freq: 'Daily', due: 60,
-        checks: (s, P) => [{ label: 'Dextrose running?', value: P.dexAt !== null ? 'Yes, since ' + clock(P.dexAt) : 'Not yet', ok: P.dexAt === null }],
+        checks: (s, P) => [{ label: 'Dextrose running?', value: P.dexAt !== null ? 'Yes, since ' + clock(P.dexAt) : 'Not yet', ok: true }],
         give(s, P) { P.thiaAt = s.t; return 'Thiamine 100 mg IV given.'; },
       },
       {
@@ -1033,7 +1033,7 @@
     },
     replies: {
       'o2-back'(s, A) { const P = s.p['421']; P.o2 = 2; P.o2Fixed = s.t; P.luisTaught = true; A.judge('421-o2-back', 'deleg', 2, 'You had Luis return Mrs. Kowalski\'s oxygen to 2 L and explained why.', 'Changing oxygen isn\'t in a CNA\'s scope, and for a CO₂ retainer more isn\'t better. Correcting it right away, and teaching, protects this patient and the next one.', '421'); A.msg({ from: 'luis', pid: '421', text: 'Got it, back to 2. I didn\'t know high sats could be bad for her. Won\'t touch the O₂ again.' }); },
-      'o2-leave'(s, A) { A.judge('421-o2-leave', 'judgment', -2, 'You approved raising a CO₂ retainer\'s oxygen to 6 L.', 'Her target was 88–92%. A sat of 98% in chronic hypercapnia is too much oxygen. It suppresses her drive to breathe and lets CO₂ climb.', '421'); A.msg({ from: 'luis', pid: '421', text: 'Cool, leaving it.' }); },
+      'o2-leave'(s, A) { A.judge('421-o2-leave', 'judgment', -2, 'You approved raising a CO₂ retainer\'s oxygen to 6 L.', 'Her target was 88–92%. A sat of 98% in chronic hypercapnia is too much oxygen. Excess oxygen can worsen V/Q mismatch and increase PaCO₂ through the Haldane effect. Titrate to her prescribed target and reassess ventilation; do not withhold oxygen for hypoxemia.', '421'); A.msg({ from: 'luis', pid: '421', text: 'Cool, leaving it.' }); },
       'linh-good'(s, A) { A.judge('423-linh', 'comm', 2, 'You protected Mr. Tran\'s privacy with his mother, kindly.', 'Without his permission, you can\'t confirm diagnosis details, even to family. Offering to pass the message along respects both of them.', '423'); A.msg({ from: 'linh', pid: '423', text: '"...Okay. Tell him his mother loves him and he should call."' }); },
       'linh-bad'(s, A) { A.judge('423-linh', 'comm', -3, 'You disclosed Mr. Tran\'s diagnosis and drinking to his mother without permission.', 'He specifically asked you not to. That\'s a privacy violation (HIPAA) and a break in trust with a patient already at risk of leaving.', '423'); A.msg({ from: 'linh', pid: '423', text: '"I knew it. I KNEW it." She hangs up. Ten minutes later his phone starts ringing nonstop.' }); },
       'linh-fine'(s, A) { A.judge('423-linh', 'comm', -1, 'You told Mr. Tran\'s mother he was fine.', 'That\'s not true, and it\'s still disclosing information. "I can\'t share details without his permission" is honest and kind.', '423'); A.msg({ from: 'linh', pid: '423', text: '"Then why is he in the hospital?" She sounds unconvinced.' }); },

@@ -201,10 +201,10 @@
     ],
     'ob-2n-1': [
       { id: 'ob-ch1', ch: true, type: 'cloze', step: 'act', cn: 'health', topic: 'Newborn hypoglycemia',
-        stem: `A 4.4 kg infant of a mother with diabetes is 2 hours old and asymptomatic. Glucose 22 mg/dL. The mother wants to breastfeed only.`,
+        stem: `A 4.4 kg infant of a mother with diabetes is 2 hours old and asymptomatic. Glucose 22 mg/dL. The mother wants to breastfeed only. The nursery protocol directs immediate 40% dextrose gel plus feeding for an asymptomatic infant under 4 hours with glucose below 25 mg/dL, with repeat glucose in 1 hour and escalation for persistent low values.`,
         q: `Complete the sentences.`,
         parts: [`The nurse should `, { opts: [`give 40% dextrose gel to the inner cheek and help her breastfeed`, `give formula by bottle`, `start IV dextrose`], ans: 0, whys: [`Yes: For an asymptomatic infant, oral dextrose gel plus a feed raises glucose and supports breastfeeding.`, `No: It may be used later, but it isn't first-line for this mother's goals and an asymptomatic infant.`, `No: IV dextrose is for symptomatic infants or when gel and feeding fail.`] },
-          `, then recheck the glucose in `, { opts: [`30 to 60 minutes`, `4 hours`, `12 hours`], ans: 0, whys: [`Yes: Recheck soon after treatment to make sure it worked.`, `No: Too long for a low glucose.`, `No: Far too long.`] },
+          `, then recheck the glucose in `, { opts: [`1 hour`, `4 hours`, `12 hours`], ans: 0, whys: [`Yes: Recheck soon after treatment to make sure it worked.`, `No: Too long for a low glucose.`, `No: Far too long.`] },
           `. If the infant becomes `, { opts: [`jittery, limp, or has a seizure`, `pink and alert`, `hungry`], ans: 0, whys: [`Yes: Symptoms mean the brain is short on glucose; IV dextrose is needed.`, `No: That's reassuring.`, `No: Expected.`] }, `, the nurse calls for IV dextrose.`],
         why: `Infants of diabetic mothers make extra insulin and drop their glucose after birth. Asymptomatic lows are treated with dextrose gel and feeding; symptomatic lows need IV dextrose.`,
         tip: `Match the treatment to whether the infant has symptoms. Symptoms change the urgency.` },

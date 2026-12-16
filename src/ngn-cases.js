@@ -4833,7 +4833,7 @@ window.Shift.ngnCases = [
       "why": "No: a dark room deepens misperceptions and prevents close observation of a high-risk client."
      }
     ],
-    "why": "Care in alcohol withdrawal rests on symptom-triggered benzodiazepines, nutrient and electrolyte replacement and safety. Thiamine comes before dextrose to prevent Wernicke encephalopathy. Seizure and fall precautions protect a client who is agitated and cannot bear weight.",
+    "why": "Care in alcohol withdrawal rests on symptom-triggered benzodiazepines, nutrient and electrolyte replacement and safety. Give thiamine promptly to prevent Wernicke encephalopathy. ASAM permits glucose and thiamine in either order or concurrently. This chart specifies a sequence for scheduled fluids; never delay urgent glucose. Seizure and fall precautions protect a client who is agitated and cannot bear weight.",
     "tip": "For withdrawal, group the plan into three buckets: treat the withdrawal, replace what alcohol depleted, and keep the client safe."
    },
    {
@@ -6045,7 +6045,7 @@ window.Shift.ngnCases = [
      {
       "t": "Worsening CO₂ retention if oxygen is given above her target",
       "ok": true,
-      "why": "Yes: her ABG shows chronic CO₂ retention. Oxygen above 88 to 92% can blunt her drive to breathe and push the PaCO₂ higher."
+      "why": "Yes: her ABG shows chronic CO₂ retention. Oxygen above her prescribed 88 to 92% target can worsen hypercapnia through V/Q mismatch and the Haldane effect."
      },
      {
       "t": "Fluid volume excess",
@@ -6166,7 +6166,7 @@ window.Shift.ngnCases = [
       "why": "Yes: the daughter acted out of love. Teaching her why more oxygen is harmful prevents a repeat."
      }
     ],
-    "why": "Too much oxygen in a chronic CO₂ retainer reduced her drive to breathe, and her CO₂ rose from 58 to 74 mm Hg. Titrate the oxygen down, stay with her, get help, and prepare for BiPAP. Removing oxygen entirely, sedating her or adding more oxygen would each make her worse.",
+    "why": "Excess oxygen contributed to worsening hypercapnia through altered gas exchange; her CO₂ rose from 58 to 74 mm Hg. Titrate the oxygen down, stay with her, get help, and prepare for BiPAP. Removing oxygen entirely, sedating her or adding more oxygen would each make her worse.",
     "tip": "When the cause of deterioration is something the team gave, the first action is usually to correct it safely, not stop it abruptly.",
     "cn": "physio"
    },

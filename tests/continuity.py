@@ -13,6 +13,16 @@ with sync_playwright() as p:
  H('pick-case',id='medsurg-4w-1');H('new')
  if page.evaluate('Shift.ui._ui.intro!=null'):H('intro-go')
  H('h-done');H('rank-submit');H('rank-go')
+ for _ in range(5): H('catchup')
+ social=page.evaluate("Shift.ui._state().inbox.filter(m=>m.social)")
+ assert len(social)==1
+ message=social[0]['id']
+ H('reply',m=str(message),i='0')
+ count=page.evaluate('Shift.ui._state().inbox.length')
+ H('reply',m=str(message),i='0')
+ assert page.evaluate('Shift.ui._state().inbox.length')==count
+ H('catchup')
+ assert page.evaluate('Shift.ui._state().inbox.filter(m=>m.social).length')==1
  H('end-yes')
  profile=lambda:page.evaluate("JSON.parse(localStorage.getItem('theshift.profile.v1'))")
  assert profile()['continuity']['shifts']==1
