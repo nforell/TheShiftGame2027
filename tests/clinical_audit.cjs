@@ -24,3 +24,13 @@ for(const [HR,SBP,expect] of [[59,120,1],[80,99,1],[60,100,0]]){
  assert.equal(scored,expect ? -3 : 0);
 }
 console.log('Metoprolol hold boundaries passed');
+const ms=E.newGame('medsurg-4w-1'),mc=E.getCase(ms.caseId),bell=mc.patients.find(p=>p.id==='412'),bp=ms.p['412'];
+const temp=bell.vitals(ms,bp).T;
+bp.atel=true;
+assert.equal(bell.vitals(ms,bp).T,temp,'Atelectasis must not directly create fever');
+assert(bell.vitals(ms,bp).SpO2<94,'Respiratory deterioration remains visible');
+let refusalScore;
+mc.dialogs.bell_opioid.choices[2].fx(ms,{judge:(id,domain,n)=>refusalScore=n});
+assert(refusalScore>0,'Respecting refusal with alternatives must be supported');
+assert(!bell.outcome(ms,bp).text.includes('Preventable'));
+console.log('Postoperative temperature and shared pain decision regressions passed');

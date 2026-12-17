@@ -51,9 +51,9 @@ Dragging a pin and moving an examination lens improve tactile interaction. They 
 
 ## Important unresolved findings
 
-**Postoperative fever and atelectasis.** The first med-surg script says atelectasis does not reliably explain fever, but its temperature model ties 38.2°C to the atelectasis flag and its outcome describes the combined event as preventable. The teaching and simulation disagree. Decouple fever evaluation from a deterministic atelectasis mechanism. Do not portray spirometry as a guaranteed prevention or cure for fever. [7]
+**Postoperative fever and atelectasis — corrected December 17.** The atelectasis flag no longer creates fever. Hypoxemia and crackles remain visible, and the provider now evaluates the respiratory deterioration without waiting for a temperature threshold. The debrief describes missed care and risk reduction without guaranteeing that pulmonary care prevents every complication. This remains a simplified simulation, not a validated physiological model. [7]
 
-**Pain refusal.** One dialogue penalizes accepting a patient's wish to avoid an opioid while offering non-drug options. The rationale focuses on undertreatment. Review the branch so informed refusal, exploration of concerns, alternative analgesia, provider communication and reassessment are represented. Refusal itself must not become a wrong answer.
+**Pain refusal — corrected December 17.** Both discussing opioid benefits and risks and respecting refusal with alternatives and reassessment now earn appropriate communication credit. Removed blanket reassurance that short-term surgical opioids rarely cause addiction. The patient response no longer treats refusal as a failed conversation. Choosing dialogue does not automatically administer alternative treatment or complete a reassessment; the player still performs the care actions.
 
 **End-of-life outcomes.** The family scenario still uses strongly categorical outcome labels and timing-based penalties. Timely referral can be assessed without suggesting that a family's experience or the quality of a death follows deterministically from one conversation. Review every donation branch and legal claim with an appropriate specialist.
 
@@ -102,3 +102,10 @@ The earlier broad UI sweep did not complete because its browser environment was 
 Full ICU and labor-and-delivery browser playthroughs passed both careful-care and missed-care paths without page errors. Desktop and touchscreen interaction tests passed at 1280px and 390px. These selected tests do not replace the interrupted full UI sweep.
 
 The complete quick-drill regression suite finished with zero failures. All six selected browser suites in this pass returned exit code 0.
+
+## December 17 follow-up
+
+All 11 unattended shift simulations and the medication boundary tests passed again. New regressions confirm that the atelectasis flag does not create a temperature rise, respiratory deterioration remains visible, and the informed-refusal option earns positive credit. The browser continuity test passed, including save, replay, duplicate completion and reset.
+
+The CDC shared-decision material supports discussing risks, benefits and alternatives. Its prescribing guideline primarily addresses outpatient pain care and is not used here as an inpatient postoperative dosing protocol.
+https://www.cdc.gov/mmwr/volumes/71/rr/rr7103a1.htm
